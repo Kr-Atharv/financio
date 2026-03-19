@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Financio AI — Smart Financial Guardian</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#020409; --bg2:#060b14; --bg3:#0a1120; --bg4:#0e172e;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.11);
+  --blue:#3b82f6; --cyan:#06b6d4; --green:#10b981; --yellow:#f59e0b;
+  --red:#ef4444; --purple:#8b5cf6; --pink:#ec4899; --orange:#f97316;
+  --text:#eef2ff; --text2:#7c8db5; --text3:#374965;
+  --crisis:#ff3d3d; --sidebar:248px;
+  --glass:rgba(255,255,255,0.025);
+  --glass2:rgba(255,255,255,0.045);
+  --radius-sm:10px; --radius:14px; --radius-lg:20px;
+  --shadow:0 4px 24px rgba(0,0,0,0.35);
+  --shadow-lg:0 12px 48px rgba(0,0,0,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;font-size:15px;line-height:1.6;letter-spacing:-0.01em}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,0.012) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:3px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:99px}
+input::placeholder,textarea::placeholder{color:var(--text3)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+a{text-decoration:none}
+button{cursor:pointer;font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+
+/* ── LANDING ── */
+#screen-landing{background:var(--bg);position:relative;overflow:hidden}
+.land-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:15px 36px;display:flex;align-items:center;justify-content:space-between;background:rgba(2,4,9,0.8);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.land-logo{font-family:'Outfit',sans-serif;font-size:19px;font-weight:900;background:linear-gradient(135deg,#60a5fa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.03em}
+.land-nav-btns{display:flex;gap:8px}
+.btn-nav-in{padding:8px 20px;background:transparent;border:1px solid var(--border2);border-radius:99px;color:var(--text2);font-size:13px;font-weight:600;transition:all 0.2s}
+.btn-nav-in:hover{color:var(--text);border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.04)}
+.btn-nav-up{padding:8px 20px;background:linear-gradient(135deg,#1e40af,#0891b2);border:none;border-radius:99px;color:#fff;font-size:13px;font-weight:700;box-shadow:0 2px 16px rgba(59,130,246,0.3);transition:all 0.2s}
+.btn-nav-up:hover{transform:translateY(-1px);box-shadow:0 4px 24px rgba(59,130,246,0.4)}
+.hero{padding:148px 20px 72px;text-align:center;position:relative}
+.orb1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.09),transparent 70%);top:-200px;left:-200px;pointer-events:none;filter:blur(1px)}
+.orb2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.06),transparent 70%);bottom:-100px;right:-100px;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:99px;padding:6px 16px;font-size:11px;color:#93c5fd;font-weight:700;margin-bottom:28px;letter-spacing:0.06em;text-transform:uppercase}
+.hero-badge span{width:6px;height:6px;background:#60a5fa;border-radius:50%;animation:blink 1.5s infinite}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(38px,6.5vw,76px);font-weight:900;line-height:1.05;margin-bottom:20px;letter-spacing:-0.04em}
+.grad{background:linear-gradient(135deg,#60a5fa 0%,#06b6d4 50%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(15px,2vw,18px);color:var(--text2);max-width:560px;margin:0 auto 38px;line-height:1.75;font-weight:400}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:64px}
+.btn-primary-lg{padding:15px 34px;background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;box-shadow:0 8px 32px rgba(59,130,246,0.3);transition:all 0.25s}
+.btn-primary-lg:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(59,130,246,0.42)}
+.btn-secondary-lg{padding:15px 34px;background:rgba(255,255,255,0.04);color:var(--text);border:1px solid var(--border2);border-radius:14px;font-size:15px;font-weight:600;transition:all 0.25s;backdrop-filter:blur(8px)}
+.btn-secondary-lg:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.18)}
+
+/* Demo cards */
+.demo-wrap{max-width:1020px;margin:0 auto;padding:0 24px 96px}
+.demo-head{text-align:center;margin-bottom:36px}
+.demo-head h2{font-family:'Outfit',sans-serif;font-size:clamp(24px,4vw,38px);font-weight:800;margin-bottom:10px;letter-spacing:-0.03em}
+.demo-head p{font-size:15px;color:var(--text2);line-height:1.6}
+.demo-profile{background:var(--glass);border:1px solid var(--border2);border-radius:20px;padding:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px;backdrop-filter:blur(8px)}
+.demo-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#1e40af,#0891b2);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;box-shadow:0 4px 16px rgba(30,64,175,0.4)}
+.demo-disclaimer{margin-left:auto;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.18);border-radius:12px;padding:11px 15px;font-size:12px;color:#fbbf24;max-width:250px;line-height:1.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:16px 18px;border-top:2px solid transparent;transition:all 0.2s;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);pointer-events:none}
+.kpi-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:8px}
+.kpi-val{font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.03em}
+.kpi-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.demo-charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.chart-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px;backdrop-filter:blur(8px)}
+.chart-title{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:14px}
+.insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px}
+.insight-box{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px;transition:border-color 0.2s}
+.insight-box:hover{border-color:var(--border2)}
+.insight-tag{font-size:11px;font-weight:700;margin-bottom:7px;letter-spacing:0.02em}
+.insight-text{font-size:13px;color:var(--text2);line-height:1.6}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:52px}
+.feat{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:22px;transition:all 0.25s;position:relative;overflow:hidden}
+.feat::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);pointer-events:none;opacity:0;transition:opacity 0.25s}
+.feat:hover{border-color:var(--border2);background:var(--glass2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.feat:hover::after{opacity:1}
+.feat-icon{font-size:28px;margin-bottom:12px;display:block}
+.feat-title{font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em}
+.feat-desc{font-size:12px;color:var(--text3);line-height:1.6}
+.cta-box{text-align:center;background:linear-gradient(135deg,rgba(30,64,175,0.08),rgba(8,145,178,0.05));border:1px solid var(--border2);border-radius:24px;padding:56px 24px;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.07),transparent 70%);top:-150px;left:50%;transform:translateX(-50%);pointer-events:none}
+.cta-box h2{font-family:'Outfit',sans-serif;font-size:clamp(24px,4vw,38px);font-weight:800;margin-bottom:14px;letter-spacing:-0.03em}
+.cta-box p{font-size:15px;color:var(--text2);margin-bottom:28px;line-height:1.6}
+
+/* ── AUTH SCREENS ── */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.auth-wrap::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,0.07),transparent 70%);top:-200px;left:-200px;pointer-events:none}
+.auth-wrap::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,0.05),transparent 70%);bottom:-100px;right:-100px;pointer-events:none}
+.auth-card{position:relative;z-index:1;width:100%;max-width:430px;background:rgba(6,11,20,0.96);border:1px solid var(--border2);border-radius:24px;padding:44px;box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.03) inset;animation:fadeUp 0.4s ease;backdrop-filter:blur(20px)}
+.auth-logo{text-align:center;margin-bottom:32px}
+.auth-logo-icon{width:56px;height:56px;background:linear-gradient(135deg,#1e40af,#0891b2);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;box-shadow:0 8px 24px rgba(30,64,175,0.4)}
+.auth-logo h1{font-family:'Outfit',sans-serif;font-size:26px;font-weight:900;background:linear-gradient(135deg,#60a5fa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.03em}
+.auth-logo p{font-size:13px;color:var(--text3);margin-top:4px}
+.auth-tabs{display:flex;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:3px;margin-bottom:26px}
+.auth-tab{flex:1;padding:9px;text-align:center;font-size:13px;font-weight:600;border-radius:9px;cursor:pointer;color:var(--text3);border:none;background:transparent;transition:all 0.2s;letter-spacing:-0.01em}
+.auth-tab.active{background:rgba(59,130,246,0.14);color:var(--blue)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:7px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:11px;color:var(--text);padding:12px 15px;font-size:14px;font-family:inherit;transition:all 0.2s}
+.form-group select{cursor:pointer}
+.form-group textarea{resize:vertical;min-height:80px}
+.err-box{background:rgba(239,68,68,0.09);border:1px solid rgba(239,68,68,0.22);border-radius:10px;padding:11px 14px;font-size:13px;color:#fca5a5;margin-bottom:14px;display:none;line-height:1.5}
+.btn-auth{width:100%;padding:14px;background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;margin-top:4px;transition:all 0.25s;box-shadow:0 4px 16px rgba(30,64,175,0.3)}
+.btn-auth:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(30,64,175,0.4)}
+.btn-auth:disabled{opacity:0.6;transform:none}
+.auth-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--text3)}
+.auth-switch a{color:var(--blue);font-weight:600;cursor:pointer}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.25);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px}
+
+/* ── SETUP ── */
+.setup-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg)}
+.setup-card{width:100%;max-width:580px;background:rgba(6,11,20,0.96);border:1px solid var(--border2);border-radius:24px;padding:38px;animation:fadeUp 0.4s ease;box-shadow:var(--shadow-lg);backdrop-filter:blur(20px)}
+.step-dots{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+.step-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:1px solid var(--border);background:var(--bg);color:var(--text3);transition:all 0.3s;flex-shrink:0;font-weight:700}
+.step-dot.active{background:linear-gradient(135deg,#1e40af,#0891b2);border:none;color:#fff;box-shadow:0 4px 14px rgba(30,64,175,0.4)}
+.step-dot.done{border-color:var(--blue);color:var(--blue)}
+.prog-bar{height:3px;background:rgba(255,255,255,0.05);border-radius:2px;margin:10px 0 26px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1e40af,#0891b2);border-radius:2px;transition:width 0.4s ease}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:10px;padding:12px 15px;font-size:12px;color:var(--text3);margin-bottom:18px;line-height:1.6}
+.hint strong{color:var(--cyan)}
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeUp 0.3s ease}
+.step-nav{display:flex;gap:10px;margin-top:18px}
+.btn-back{flex:1;padding:12px;border-radius:11px;border:1px solid var(--border);background:transparent;color:var(--text3);font-size:14px;font-weight:600;transition:all 0.2s;font-family:inherit}
+.btn-back:hover{border-color:var(--border2);color:var(--text)}
+.btn-next{flex:2;padding:12px;border-radius:11px;border:none;background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;font-size:14px;font-weight:700;transition:all 0.25s;box-shadow:0 4px 14px rgba(30,64,175,0.3);font-family:inherit}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(30,64,175,0.42)}
+.summary-box{background:rgba(30,64,175,0.06);border:1px solid rgba(59,130,246,0.14);border-radius:12px;padding:16px;margin-top:12px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.summary-item .s-label{font-size:11px;color:var(--text3)}
+.summary-item .s-val{font-size:14px;font-weight:700;color:var(--text);margin-top:2px}
+
+/* ── DASHBOARD ── */
+#screen-dashboard{display:none}
+#screen-dashboard.active{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar);background:rgba(6,11,20,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;flex-shrink:0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;transition:left 0.3s ease;backdrop-filter:blur(20px)}
+.sb-logo{padding:0 16px 20px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.sb-logo-row{display:flex;align-items:center;gap:10px}
+.sb-logo-icon{width:34px;height:34px;background:linear-gradient(135deg,#1e40af,#0891b2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;box-shadow:0 4px 12px rgba(30,64,175,0.35)}
+.sb-logo-text{font-family:'Outfit',sans-serif;font-size:16px;font-weight:900;background:linear-gradient(135deg,#60a5fa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.03em}
+.sb-logo-sub{font-size:10px;color:var(--text3);margin-top:2px;padding-left:44px}
+.nav-group{padding:0 10px;margin-bottom:6px}
+.nav-group-label{font-size:9px;color:var(--text3);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0 8px;margin-bottom:5px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;cursor:pointer;color:var(--text3);font-size:13px;font-weight:500;transition:all 0.2s;border:1px solid transparent;margin-bottom:2px;background:transparent;width:100%;text-align:left;letter-spacing:-0.01em}
+.nav-item:hover{background:rgba(255,255,255,0.04);color:var(--text)}
+.nav-item.active{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.18);color:#60a5fa}
+.nav-icon{font-size:15px;flex-shrink:0}
+.crisis-nav{color:rgba(255,61,61,0.7)!important}
+.crisis-nav:hover,.crisis-nav.active{background:rgba(255,61,61,0.08)!important;border-color:rgba(255,61,61,0.18)!important;color:var(--crisis)!important}
+.sb-footer{margin-top:auto;padding:14px 16px;border-top:1px solid var(--border)}
+.sb-user{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1e40af,#0891b2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(30,64,175,0.35)}
+.sb-name{font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-status{font-size:10px;color:var(--green)}
+.btn-logout{width:100%;padding:8px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text3);font-size:12px;transition:all 0.2s;font-family:inherit;font-weight:500}
+.btn-logout:hover{border-color:var(--red);color:var(--red);background:rgba(239,68,68,0.05)}
+.main-content{margin-left:var(--sidebar);flex:1;overflow-y:auto;min-height:100vh}
+.topbar{background:rgba(6,11,20,0.9);border-bottom:1px solid var(--border);padding:15px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.topbar-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--text);letter-spacing:-0.03em}
+.topbar-sub{font-size:12px;color:var(--text3);margin-top:2px}
+.welcome-pill{background:rgba(59,130,246,0.09);border:1px solid rgba(59,130,246,0.18);border-radius:99px;padding:5px 14px;font-size:12px;color:#60a5fa;font-weight:600}
+.page-content{padding:26px 28px}
+.page-tab{display:none}
+.page-tab.active{display:block;animation:fadeUp 0.3s ease}
+
+/* Cards */
+.card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:20px}
+.card-title{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.m-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:20px;border-top:2px solid var(--card-color,var(--blue));position:relative;overflow:hidden;transition:all 0.2s}
+.m-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);pointer-events:none}
+.m-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.m-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:10px}
+.m-value{font-family:'Outfit',sans-serif;font-size:28px;font-weight:900;color:var(--text);letter-spacing:-0.03em}
+.m-sub{font-size:11px;color:var(--text3);margin-top:5px}
+.mt-5{margin-top:20px}
+.mb-4{margin-bottom:16px}
+.badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:0.02em}
+.badge-warn{background:rgba(245,158,11,0.13);color:#fbbf24}
+.badge-danger{background:rgba(239,68,68,0.13);color:#fca5a5}
+.badge-success{background:rgba(16,185,129,0.13);color:#6ee7b7}
+.badge-info{background:rgba(59,130,246,0.13);color:#93c5fd}
+
+/* Expense rows */
+.exp-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.exp-row:last-child{border-bottom:none}
+.del-btn{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.18);color:#fca5a5;border-radius:7px;padding:4px 10px;font-size:11px;font-weight:600;transition:all 0.2s}
+.del-btn:hover{background:rgba(239,68,68,0.18)}
+.bar-track{height:4px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;display:inline-block}
+.bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
+
+/* Goal */
+.goal-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;transition:border-color 0.2s}
+.goal-card:hover{border-color:var(--border2)}
+
+/* Chat */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:460px}
+.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(255,255,255,0.01);border:1px solid var(--border);border-radius:14px 14px 0 0}
+.bubble{max-width:76%;padding:12px 16px;border-radius:14px;font-size:13px;line-height:1.65;animation:fadeUp 0.2s ease}
+.bubble.ai{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px 14px 14px 4px;align-self:flex-start}
+.bubble.user{background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+.ai-label{font-size:9px;color:var(--cyan);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px}
+.typing-dots{display:flex;gap:4px;padding:2px 0}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:bounce 1s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+.chat-input-row{display:flex;gap:9px;padding:12px 14px;background:rgba(255,255,255,0.025);border:1px solid var(--border);border-top:none;border-radius:0 0 14px 14px}
+.chat-in{flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 14px;font-size:13px;font-family:inherit;transition:all 0.2s}
+.chat-send{background:linear-gradient(135deg,#1e40af,#0891b2);border:none;border-radius:10px;color:#fff;padding:10px 20px;font-size:13px;font-weight:700;transition:all 0.2s;box-shadow:0 2px 10px rgba(30,64,175,0.3)}
+.chat-send:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(30,64,175,0.4)}
+.chat-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:99px;padding:5px 12px;font-size:11px;color:var(--text3);cursor:pointer;transition:all 0.2s;font-family:inherit;font-weight:500}
+.chip:hover{border-color:var(--blue);color:var(--blue);background:rgba(59,130,246,0.06)}
+.model-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.model-btn{padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:rgba(255,255,255,0.02);color:var(--text3);font-size:11px;font-weight:600;transition:all 0.2s;font-family:inherit}
+.model-btn.active{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.25);color:#60a5fa}
+
+/* Tax */
+.tax-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.tax-row:last-child{border-bottom:none}
+.tax-lbl{color:var(--text3)} .tax-val{font-weight:700;font-family:'Outfit',sans-serif}
+.tax-total{display:flex;justify-content:space-between;padding:10px 0;font-size:16px;font-weight:800;border-top:2px solid var(--border);margin-top:6px;font-family:'Outfit',sans-serif;letter-spacing:-0.02em}
+
+/* Crisis */
+.crisis-banner{background:rgba(255,61,61,0.05);border:1px solid rgba(255,61,61,0.18);border-radius:16px;padding:20px;margin-bottom:18px;animation:pulse-red 2s infinite}
+.crisis-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.crisis-item:last-child{border-bottom:none}
+.crisis-num{width:26px;height:26px;border-radius:50%;background:rgba(255,61,61,0.12);border:1px solid rgba(255,61,61,0.22);color:#ff8a8a;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* Hamburger + Mobile nav */
+.hamburger{display:none;position:fixed;top:14px;left:14px;z-index:999;background:var(--bg3);border:1px solid var(--border2);border-radius:11px;padding:8px 10px;font-size:18px;color:var(--text);transition:all 0.2s}
+.hamburger:hover{background:var(--bg4)}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:199;backdrop-filter:blur(4px)}
+.sb-overlay.show{display:block}
+.sb-close{display:none;position:absolute;top:10px;right:10px;background:transparent;border:none;color:var(--text3);font-size:20px;cursor:pointer;padding:4px}
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(6,11,20,0.97);border-top:1px solid var(--border2);z-index:150;padding:7px 4px 12px;backdrop-filter:blur(24px)}
+.mn-items{display:flex;justify-content:space-around}
+.mn-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 8px;cursor:pointer;border-radius:9px;background:transparent;border:none;color:var(--text3);font-family:inherit;min-width:44px;transition:color 0.2s}
+.mn-item.active{color:var(--blue)}
+.mn-item .mn-icon{font-size:19px}
+.mn-item .mn-label{font-size:9px;font-weight:700;letter-spacing:0.02em}
+.mn-item.mn-crisis{color:rgba(255,61,61,0.6)}
+.mn-item.mn-crisis.active{color:var(--crisis)}
+
+/* Scam */
+.scam-eg{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:12px 15px;font-size:12px;color:var(--text3);cursor:pointer;margin-bottom:8px;line-height:1.6;transition:all 0.2s}
+.scam-eg:hover{border-color:var(--blue);color:var(--text);background:var(--glass2)}
+
+/* Page headings */
+.page-heading{font-family:'Outfit',sans-serif;font-size:19px;font-weight:800;margin-bottom:4px;letter-spacing:-0.03em;color:var(--text)}
+.page-subheading{font-size:13px;color:var(--text3);margin-bottom:22px;line-height:1.6}
+
+/* Section divider */
+.section-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+
+/* Alert items */
+.alert-item{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:13px;margin-bottom:10px;border:1px solid transparent;animation:fadeUp 0.3s ease}
+.alert-item.danger{background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.15)}
+.alert-item.warn{background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.15)}
+.alert-item.success{background:rgba(16,185,129,0.05);border-color:rgba(16,185,129,0.15)}
+.alert-item.info{background:rgba(59,130,246,0.05);border-color:rgba(59,130,246,0.15)}
+
+/* Generate / action buttons */
+.btn-action{padding:12px 22px;background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;transition:all 0.25s;box-shadow:0 4px 16px rgba(30,64,175,0.28);font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;cursor:pointer}
+.btn-action:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,64,175,0.4)}
+
+/* Forecast card */
+.forecast-card{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.forecast-card .fc-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;margin-bottom:6px}
+.forecast-card .fc-val{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.02em}
+.forecast-card .fc-sub{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(255,61,61,0)}50%{box-shadow:0 0 24px rgba(255,61,61,0.12)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{left:calc(var(--sidebar) * -1)}
+  .sidebar.open{left:0}
+  .main-content{margin-left:0}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:1fr}
+  .page-content{padding:16px 14px 88px}
+  .hamburger{display:flex}
+  .sb-close{display:block}
+  .mobile-nav{display:block}
+  .topbar{padding:13px 14px 13px 54px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .demo-charts{grid-template-columns:1fr}
+  .insights-grid{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .demo-disclaimer{margin-left:0}
+  .land-nav{padding:13px 16px}
+}
+@media(max-width:480px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .features-grid{grid-template-columns:1fr}
+  .land-nav{padding:12px 14px}
+  .form-row{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-primary-lg,.btn-secondary-lg{width:100%;max-width:320px;text-align:center}
+  .m-value{font-size:24px}
+  .demo-wrap{padding:0 16px 80px}
+  .auth-card{padding:32px 24px}
+  .setup-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ SCREEN: LANDING ════════════ -->
+<div id="screen-landing" class="screen active">
+  <nav class="land-nav">
+    <div class="land-logo">💹 Financio AI</div>
+    <div class="land-nav-btns">
+      <button class="btn-nav-in" onclick="showScreen('login')">Sign In</button>
+      <button class="btn-nav-up" onclick="showScreen('register')">Get Started Free</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="orb1"></div><div class="orb2"></div>
+    <div class="hero-badge"><span></span>AI-Powered · Free · No Sign-up needed to preview</div>
+    <h1>Your Smart<br/><span class="grad">Financial Guardian</span></h1>
+    <p>Financio AI analyses your income, expenses and savings — then gives you personalised AI advice to save more, invest smarter and stay protected from scams.</p>
+    <div class="hero-btns">
+      <button class="btn-primary-lg" onclick="showScreen('register')">🚀 Start Free — Add Your Data</button>
+      <button class="btn-secondary-lg" onclick="document.getElementById('demo-section').scrollIntoView({behavior:'smooth'})">👀 See Live Demo First</button>
+    </div>
+  </section>
+
+  <div class="demo-wrap" id="demo-section">
+    <div class="demo-head">
+      <h2>See What Financio AI Can Do</h2>
+      <p>Sample analysis for <strong style="color:var(--text)">Atharv</strong> — 24-year-old Software Engineer, Delhi, ₹75,000/mo</p>
+    </div>
+
+    <div class="demo-profile">
+      <div class="demo-avatar">👨‍💻</div>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.03em">Atharv — Sample Profile</div>
+        <div style="font-size:13px;color:var(--text3);margin-top:3px">Software Engineer · Delhi · Age 24 · Moderate Risk</div>
+      </div>
+      <div class="demo-disclaimer">⚠️ <strong>Sample data only.</strong> Sign up to enter your real numbers for personalised AI analysis.</div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi" style="border-top-color:#10b981"><div class="kpi-label">Monthly Income</div><div class="kpi-val" style="color:#10b981">₹75,000</div><div class="kpi-sub">Software Engineer</div></div>
+      <div class="kpi" style="border-top-color:#f59e0b"><div class="kpi-label">Total Expenses</div><div class="kpi-val" style="color:#f59e0b">₹48,500</div><div class="kpi-sub">64.7% of income</div></div>
+      <div class="kpi" style="border-top-color:#06b6d4"><div class="kpi-label">Monthly Surplus</div><div class="kpi-val" style="color:#06b6d4">₹26,500</div><div class="kpi-sub">35.3% savings rate ✅</div></div>
+      <div class="kpi" style="border-top-color:#8b5cf6"><div class="kpi-label">Health Score</div><div class="kpi-val" style="color:#8b5cf6">72/100</div><div class="kpi-sub">Good 👍</div></div>
+    </div>
+
+    <div class="demo-charts">
+      <div class="chart-card"><div class="chart-title">Income Allocation</div><canvas id="landDonut" height="180"></canvas></div>
+      <div class="chart-card"><div class="chart-title">Expense Breakdown</div><canvas id="landBar" height="180"></canvas></div>
+    </div>
+
+    <div class="insights-grid">
+      <div class="insight-box"><div class="insight-tag" style="color:#f59e0b">⚠️ Budget Alert</div><div class="insight-text">Shopping ₹8,000 is 47% above the 30% wants limit. Use the 24-hour rule before purchases over ₹1,000.</div></div>
+      <div class="insight-box"><div class="insight-tag" style="color:#10b981">✅ Investment Tip</div><div class="insight-text">With ₹26,500 surplus, SIP of ₹10,000/mo in Mirae Large Cap could grow to ₹48.2L in 15 years at 12%.</div></div>
+      <div class="insight-box"><div class="insight-tag" style="color:#ef4444">🚨 Emergency Fund</div><div class="insight-text">Savings ₹45,000 covers only 0.9 months. Target ₹2.4L (3 months) before aggressive investing.</div></div>
+      <div class="insight-box"><div class="insight-tag" style="color:#8b5cf6">🧾 Tax Saving</div><div class="insight-text">Annual income ₹9L — New Regime saves ₹8,450 vs Old. But ELSS ₹1.5L flips advantage to Old Regime.</div></div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:40px">
+      <div style="font-size:14px;color:var(--text2);margin-bottom:14px">📊 This is sample data. Your real analysis will use YOUR actual numbers.</div>
+      <button class="btn-primary-lg" onclick="showScreen('register')">✨ Add My Real Data — It's Free</button>
+    </div>
+
+    <div class="features-grid">
+      <div class="feat"><div class="feat-icon">📊</div><div class="feat-title">Live Dashboard</div><div class="feat-desc">Real-time KPIs, health score, interactive charts updated instantly.</div></div>
+      <div class="feat"><div class="feat-icon">🤖</div><div class="feat-title">4 AI Chat Models</div><div class="feat-desc">FinBot, WealthBot, RiskGuard & BudgetMaster — each specialised.</div></div>
+      <div class="feat"><div class="feat-icon">🛡️</div><div class="feat-title">Scam Detector</div><div class="feat-desc">RiskGuard AI trained on 10 Indian fraud patterns. SCAM/SAFE verdict.</div></div>
+      <div class="feat"><div class="feat-icon">🧾</div><div class="feat-title">Tax Calculator</div><div class="feat-desc">Old vs New Regime FY25. Exact slab calculation. Which saves more?</div></div>
+      <div class="feat"><div class="feat-icon">🆘</div><div class="feat-title">Crisis Mode</div><div class="feat-desc">Emergency financial guidance for job loss, debt and medical crises.</div></div>
+      <div class="feat"><div class="feat-icon">💳</div><div class="feat-title">Expense Manager</div><div class="feat-desc">Add or delete expenses. Dashboard recalculates instantly.</div></div>
+    </div>
+
+    <div class="cta-box">
+      <h2>Ready to take control<br/>of your finances?</h2>
+      <p>Takes 2 minutes to set up. No credit card. No ads.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary-lg" onclick="showScreen('register')">🚀 Create Free Account</button>
+        <button class="btn-secondary-lg" onclick="showScreen('login')">Sign In</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SCREEN: AUTH ════════════ -->
+<div id="screen-auth" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">💹</div>
+        <h1>Financio AI</h1>
+        <p>Your Smart Financial Guardian</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Sign Up</button>
+      </div>
+
+      <div id="auth-err" class="err-box"></div>
+
+      <div id="auth-login-fields">
+        <div class="form-group"><label>Email Address</label><input type="email" id="a-email" placeholder="you@example.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="a-pass" placeholder="Enter your password"/></div>
+      </div>
+
+      <div id="auth-register-fields" style="display:none">
+        <div class="form-group"><label>Full Name</label><input type="text" id="a-name" placeholder="e.g. Rahul Sharma"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="a-email2" placeholder="you@example.com"/></div>
+        <div class="form-group"><label>Password (min 6 chars)</label><input type="password" id="a-pass2" placeholder="Create a password"/></div>
+      </div>
+
+      <button class="btn-auth" id="authBtn" onclick="handleAuth()">Sign In</button>
+
+      <div class="auth-switch">
+        <span id="auth-switch-text">Don't have an account? </span>
+        <a onclick="switchAuthTab(authMode==='login'?'register':'login')">
+          <span id="auth-switch-link">Sign Up</span>
+        </a>
+      </div>
+      <div style="margin-top:14px;text-align:center">
+        <a onclick="showScreen('landing')" style="font-size:12px;color:var(--text3);cursor:pointer">← Back to home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SCREEN: SETUP ════════════ -->
+<div id="screen-setup" class="screen">
+  <div class="setup-wrap">
+    <div class="setup-card">
+      <div class="step-dots" id="setupDots">
+        <div class="step-dot active" id="dot0">👤</div>
+        <div class="step-dot" id="dot1">💰</div>
+        <div class="step-dot" id="dot2">🏠</div>
+        <div class="step-dot" id="dot3">🛒</div>
+        <div class="step-dot" id="dot4">📈</div>
+        <span style="margin-left:auto;font-size:11px;color:var(--text3)" id="stepCount">Step 1 of 5</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+      <div class="step-panel active" id="step0">
+        <div class="page-heading" style="margin-bottom:4px">👤 Personal Info</div>
+        <div style="font-size:13px;color:var(--text3);margin-bottom:18px">Your real details = personalised AI analysis</div>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="s_name" placeholder="e.g. Rahul Sharma"/></div>
+          <div class="form-group"><label>Age</label><input type="number" id="s_age" placeholder="e.g. 28"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>City</label><input type="text" id="s_city" placeholder="e.g. Mumbai"/></div>
+          <div class="form-group"><label>Occupation</label><input type="text" id="s_occ" placeholder="e.g. Software Engineer"/></div>
+        </div>
+        <div class="form-group"><label>Risk Tolerance</label>
+          <select id="s_risk">
+            <option value="low">🟢 Low — Safe investments only</option>
+            <option value="moderate" selected>🟡 Moderate — Balanced approach</option>
+            <option value="high">🔴 High — Comfortable with market risk</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="step-panel" id="step1">
+        <div class="page-heading" style="margin-bottom:4px">💰 Monthly Income</div>
+        <div style="font-size:13px;color:var(--text3);margin-bottom:18px">Enter your take-home pay after tax</div>
+        <div class="hint">💡 Use your <strong>take-home</strong> amount after all deductions.</div>
+        <div class="form-group"><label>Monthly Salary (₹)</label><input type="number" id="s_sal" placeholder="e.g. 75000"/></div>
+        <div class="form-group"><label>Other Income (₹) — freelance, rent etc.</label><input type="number" id="s_other" placeholder="0 if none"/></div>
+      </div>
+
+      <div class="step-panel" id="step2">
+        <div class="page-heading" style="margin-bottom:4px">🏠 Fixed Expenses</div>
+        <div style="font-size:13px;color:var(--text3);margin-bottom:18px">Same amount every month — enter 0 if not applicable</div>
+        <div class="form-row">
+          <div class="form-group"><label>Rent / Mortgage (₹)</label><input type="number" id="s_rent" placeholder="e.g. 15000"/></div>
+          <div class="form-group"><label>Loan EMI (₹)</label><input type="number" id="s_emi" placeholder="0 if none"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Insurance (₹)</label><input type="number" id="s_ins" placeholder="e.g. 3000"/></div>
+          <div class="form-group"><label>Subscriptions (₹)</label><input type="number" id="s_subs" placeholder="e.g. 1500"/></div>
+        </div>
+      </div>
+
+      <div class="step-panel" id="step3">
+        <div class="page-heading" style="margin-bottom:4px">🛒 Variable Expenses</div>
+        <div style="font-size:13px;color:var(--text3);margin-bottom:18px">Average monthly spending per category</div>
+        <div class="form-row">
+          <div class="form-group"><label>Food & Groceries (₹)</label><input type="number" id="s_food" placeholder="e.g. 8000"/></div>
+          <div class="form-group"><label>Shopping (₹)</label><input type="number" id="s_shop" placeholder="e.g. 5000"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Transport (₹)</label><input type="number" id="s_trans" placeholder="e.g. 3000"/></div>
+          <div class="form-group"><label>Entertainment (₹)</label><input type="number" id="s_ent" placeholder="e.g. 2000"/></div>
+        </div>
+        <div class="form-group"><label>Health & Fitness (₹)</label><input type="number" id="s_health" placeholder="e.g. 1500"/></div>
+      </div>
+
+      <div class="step-panel" id="step4">
+        <div class="page-heading" style="margin-bottom:4px">📈 Savings & Investments</div>
+        <div style="font-size:13px;color:var(--text3);margin-bottom:18px">Your current financial position</div>
+        <div class="hint">💡 Helps calculate your <strong>health score</strong> and investment recommendations.</div>
+        <div class="form-group"><label>Total Savings (₹) — bank, FD, etc.</label><input type="number" id="s_sav" placeholder="e.g. 50000" oninput="updateSummary()"/></div>
+        <div class="form-group"><label>Total Investments (₹) — SIP, stocks, etc.</label><input type="number" id="s_inv" placeholder="0 if none" oninput="updateSummary()"/></div>
+        <div class="summary-box" id="summaryBox" style="display:none">
+          <div style="font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:0.08em;margin-bottom:8px">📊 SUMMARY PREVIEW</div>
+          <div class="summary-grid">
+            <div class="summary-item"><div class="s-label">Monthly Income</div><div class="s-val" id="prev_income">—</div></div>
+            <div class="summary-item"><div class="s-label">Fixed Expenses</div><div class="s-val" id="prev_fixed">—</div></div>
+            <div class="summary-item"><div class="s-label">Variable Expenses</div><div class="s-val" id="prev_var">—</div></div>
+            <div class="summary-item"><div class="s-label">Monthly Surplus</div><div class="s-val" id="prev_surplus">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-back" id="backBtn" onclick="changeStep(-1)" style="display:none">← Back</button>
+        <button class="btn-next" id="nextBtn" onclick="changeStep(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SCREEN: DASHBOARD ════════════ -->
+<div id="screen-dashboard" class="screen">
+
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  <div class="sb-overlay" id="sbOverlay" onclick="closeSidebar()"></div>
+
+  <aside class="sidebar" id="theSidebar">
+    <button class="sb-close" onclick="closeSidebar()">✕</button>
+    <div class="sb-logo">
+      <div class="sb-logo-row">
+        <div class="sb-logo-icon">💹</div>
+        <div class="sb-logo-text">Financio AI</div>
+      </div>
+      <div class="sb-logo-sub">Smart Financial Guardian</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Overview</div>
+      <button class="nav-item active" onclick="showTab('overview')"><span class="nav-icon">📊</span>Dashboard</button>
+      <button class="nav-item" onclick="showTab('analytics')"><span class="nav-icon">📉</span>Analytics</button>
+    </div>
+    <div class="nav-group" style="margin-top:6px">
+      <div class="nav-group-label">Manage</div>
+      <button class="nav-item" onclick="showTab('expenses')"><span class="nav-icon">💳</span>Expenses</button>
+      <button class="nav-item" onclick="showTab('goals')"><span class="nav-icon">🎯</span>Goals</button>
+      <button class="nav-item" onclick="showTab('budget')"><span class="nav-icon">📋</span>AI Budget</button>
+    </div>
+    <div class="nav-group" style="margin-top:6px">
+      <div class="nav-group-label">Tools</div>
+      <button class="nav-item" onclick="showTab('tax')"><span class="nav-icon">🧾</span>Tax Calculator</button>
+      <button class="nav-item" onclick="showTab('advisor')"><span class="nav-icon">📈</span>Invest Advisor</button>
+      <button class="nav-item" onclick="showTab('scam')"><span class="nav-icon">🛡️</span>Scam Detector</button>
+      <button class="nav-item" onclick="showTab('alerts')"><span class="nav-icon">🔔</span>Alerts <span class="badge badge-warn" id="alertCount" style="margin-left:auto;font-size:9px">0</span></button>
+      <button class="nav-item" onclick="showTab('chat')"><span class="nav-icon">🤖</span>AI Assistant</button>
+    </div>
+    <div class="nav-group" style="margin-top:6px">
+      <div class="nav-group-label" style="color:#ff6b6b">Emergency</div>
+      <button class="nav-item crisis-nav" onclick="showTab('crisis')"><span class="nav-icon">🆘</span>Crisis Mode</button>
+    </div>
+
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sbAvatar">U</div>
+        <div>
+          <div class="sb-name" id="sbName">User</div>
+          <div class="sb-status">● Saved locally</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-sub" id="topbarSub">Loading...</div>
+      </div>
+      <div class="welcome-pill" id="welcomePill">👋 Welcome!</div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- OVERVIEW -->
+      <div class="page-tab active" id="tab-overview">
+        <div class="g4">
+          <div class="m-card" style="--card-color:var(--green)"><div class="m-label">Monthly Income</div><div class="m-value" id="kpi_income">—</div><div class="m-sub" id="kpi_income_sub">—</div></div>
+          <div class="m-card" style="--card-color:var(--yellow)"><div class="m-label">Total Expenses</div><div class="m-value" id="kpi_expense">—</div><div class="m-sub" id="kpi_expense_sub">—</div></div>
+          <div class="m-card" style="--card-color:var(--cyan)"><div class="m-label">Monthly Surplus</div><div class="m-value" id="kpi_surplus">—</div><div class="m-sub" id="kpi_surplus_sub">—</div></div>
+          <div class="m-card" style="--card-color:var(--purple)"><div class="m-label">Health Score</div><div class="m-value" id="kpi_health">—</div><div class="m-sub" id="kpi_health_sub">—</div></div>
+        </div>
+        <div class="g3 mt-5">
+          <div class="card">
+            <div class="card-title">Financial Health Score</div>
+            <div style="display:flex;align-items:center;gap:18px">
+              <svg width="100" height="100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="none" id="scoreArc" stroke="#10b981" stroke-width="8" stroke-dasharray="0 264" stroke-dashoffset="66" stroke-linecap="round" style="transition:stroke-dasharray 1s ease"/><text x="50" y="47" text-anchor="middle" fill="#10b981" font-size="18" font-weight="800" id="scoreText">—</text><text x="50" y="62" text-anchor="middle" fill="var(--text3)" font-size="9">/100</text></svg>
+              <div id="healthBreakdown"></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-title">Income Split</div><canvas id="donutChart" height="140"></canvas></div>
+          <div class="card"><div class="card-title">Expenses vs Surplus</div><canvas id="barChart" height="140"></canvas></div>
+        </div>
+        <div class="g2 mt-5">
+          <div class="card"><div class="card-title">Fixed Expenses</div><div id="fixedExp"></div></div>
+          <div class="card"><div class="card-title">Variable Expenses</div><div id="varExp"></div></div>
+        </div>
+        <div class="card mt-5" style="border-left:2px solid var(--yellow)">
+          <div class="card-title">🔮 Expense Forecast</div>
+          <div class="g4" id="forecastCards" style="margin-bottom:12px"></div>
+          <div id="forecastAlert"></div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="page-tab" id="tab-analytics">
+        <div class="page-heading">📉 Financial Analytics</div>
+        <div class="page-subheading">Visual breakdown of your complete financial picture</div>
+        <div class="g2">
+          <div class="card"><div class="card-title">Spending by Category</div><canvas id="spendPie" height="200"></canvas></div>
+          <div class="card"><div class="card-title">Fixed vs Variable</div><canvas id="fvChart" height="200"></canvas></div>
+        </div>
+        <div class="g2 mt-5">
+          <div class="card"><div class="card-title">Savings Rate Gauge</div><canvas id="gaugeChart" height="180"></canvas><div id="gaugeLabel" style="text-align:center;font-size:14px;font-weight:700;margin-top:6px"></div></div>
+          <div class="card"><div class="card-title">Income Distribution</div><canvas id="incDist" height="180"></canvas></div>
+        </div>
+        <div class="card mt-5"><div class="card-title">6-Month Expense Trend</div><canvas id="trendChart" height="110"></canvas></div>
+      </div>
+
+      <!-- EXPENSES -->
+      <div class="page-tab" id="tab-expenses">
+        <div class="page-heading">💳 Expense Manager</div>
+        <div class="page-subheading">Add or delete expenses — saves locally</div>
+        <div class="card mb-4">
+          <div class="card-title">➕ Add New Expense</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end">
+            <div class="form-group" style="margin:0"><label>Name</label><input type="text" id="exp_name" placeholder="e.g. Netflix"/></div>
+            <div class="form-group" style="margin:0"><label>Amount (₹)</label><input type="number" id="exp_amount" placeholder="e.g. 500"/></div>
+            <div class="form-group" style="margin:0"><label>Type</label><select id="exp_cat"><option value="fixed">Fixed</option><option value="variable">Variable</option></select></div>
+            <button class="btn-next" style="padding:10px 16px;white-space:nowrap" onclick="addExpense()">+ Add</button>
+          </div>
+          <div id="expMsg" style="margin-top:8px;font-size:12px;display:none"></div>
+        </div>
+        <div class="card mb-4">
+          <div class="card-title" style="display:flex;justify-content:space-between"><span>🏠 Fixed Expenses</span><span id="fixedTotal" style="color:var(--purple);font-weight:700"></span></div>
+          <div id="fixedTable"></div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="display:flex;justify-content:space-between"><span>🛒 Variable Expenses</span><span id="varTotal" style="color:var(--yellow);font-weight:700"></span></div>
+          <div id="varTable"></div>
+        </div>
+      </div>
+
+      <!-- GOALS -->
+      <div class="page-tab" id="tab-goals">
+        <div class="page-heading">🎯 Financial Goals</div>
+        <div class="page-subheading">Track your savings targets</div>
+        <div class="card mb-4">
+          <div class="card-title">➕ Add New Goal</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end">
+            <div class="form-group" style="margin:0"><label>Goal Name</label><input type="text" id="goal_name" placeholder="e.g. Emergency Fund"/></div>
+            <div class="form-group" style="margin:0"><label>Target (₹)</label><input type="number" id="goal_target" placeholder="e.g. 100000"/></div>
+            <div class="form-group" style="margin:0"><label>Saved (₹)</label><input type="number" id="goal_saved" placeholder="e.g. 20000"/></div>
+            <button class="btn-next" style="padding:10px 16px" onclick="addGoal()">+ Add</button>
+          </div>
+        </div>
+        <div id="goalsList"></div>
+      </div>
+
+      <!-- AI BUDGET -->
+      <div class="page-tab" id="tab-budget">
+        <div class="page-heading">📋 AI Budget Planner</div>
+        <div class="page-subheading" id="budgetSub">50-30-20 smart budget powered by AI</div>
+        <div class="g3 mb-4" id="budgetCurrentGrid"></div>
+        <button class="btn-action" onclick="generateBudget()" id="genBudgetBtn">✦ Generate Smart Budget</button>
+        <div id="budgetResult" class="mt-5" style="display:none">
+          <div class="g3" id="budgetCols"></div>
+          <div class="card mt-5" style="border-left:2px solid var(--cyan)" id="budgetInsight"></div>
+        </div>
+      </div>
+
+      <!-- TAX CALCULATOR -->
+      <div class="page-tab" id="tab-tax">
+        <div class="page-heading">🧾 Income Tax Calculator</div>
+        <div class="page-subheading">Old vs New Regime — FY 2025-26</div>
+        <div class="g2" style="gap:20px;align-items:start">
+          <div class="card">
+            <div class="card-title">Enter Your Details</div>
+            <div class="form-group"><label>Annual Gross Income (₹)</label><input type="number" id="tax_inc" placeholder="e.g. 1200000" oninput="calcTax()"/></div>
+            <div class="card-title" style="margin-top:14px">Deductions (Old Regime)</div>
+            <div class="form-group"><label>80C — PF, PPF, ELSS, LIC (max ₹1,50,000)</label><input type="number" id="tax_80c" placeholder="e.g. 150000" oninput="calcTax()"/></div>
+            <div class="form-group"><label>80D — Health Insurance</label><input type="number" id="tax_80d" placeholder="e.g. 25000" oninput="calcTax()"/></div>
+            <div class="form-group"><label>HRA Exemption</label><input type="number" id="tax_hra" placeholder="e.g. 120000" oninput="calcTax()"/></div>
+            <div class="form-group"><label>80CCD(1B) — NPS (max ₹50,000)</label><input type="number" id="tax_nps" placeholder="e.g. 50000" oninput="calcTax()"/></div>
+            <div class="form-group"><label>Other Deductions</label><input type="number" id="tax_oth" placeholder="e.g. 10000" oninput="calcTax()"/></div>
+          </div>
+          <div>
+            <div class="card mb-4" style="border-top:2px solid var(--blue)"><div class="card-title">📘 Old Regime</div><div id="oldResult"><div style="font-size:13px;color:var(--text3)">Enter income to calculate</div></div></div>
+            <div class="card mb-4" style="border-top:2px solid var(--green)"><div class="card-title">📗 New Regime (Default FY25)</div><div id="newResult"><div style="font-size:13px;color:var(--text3)">Enter income to calculate</div></div></div>
+            <div class="card" style="border-top:2px solid var(--yellow)"><div class="card-title">⚡ Which Saves More?</div><div id="taxVerdict"><div style="font-size:13px;color:var(--text3)">Enter income to compare</div></div></div>
+          </div>
+        </div>
+        <div class="card mt-5" style="border-left:2px solid var(--green)">
+          <div class="card-title">💡 Tax Saving Tips</div>
+          <div id="taxTips"></div>
+        </div>
+      </div>
+
+      <!-- INVEST ADVISOR -->
+      <div class="page-tab" id="tab-advisor">
+        <div class="page-heading">📈 AI Investment Advisor</div>
+        <div class="page-subheading" id="advisorSub">Personalised strategy for your profile</div>
+        <button class="btn-action" onclick="getAdvice()" id="genAdviceBtn">✦ Generate My Strategy</button>
+        <div id="adviceResult" class="mt-5" style="display:none">
+          <div class="g3" id="adviceCards"></div>
+          <div class="card mt-5" style="border-left:2px solid var(--cyan)" id="adviceInsights"></div>
+        </div>
+      </div>
+
+      <!-- SCAM DETECTOR -->
+      <div class="page-tab" id="tab-scam">
+        <div class="page-heading">🛡️ Financial Scam Detector</div>
+        <div class="page-subheading">Paste any suspicious message — AI analyses it instantly</div>
+        <div class="g2" style="gap:20px;align-items:start">
+          <div>
+            <div class="form-group"><label>Suspicious Message</label><textarea id="scamInput" rows="5" placeholder="Paste suspicious message, email or offer here..."></textarea></div>
+            <button class="btn-action" onclick="analyzeScam()" id="scamBtn">🔍 Analyze Message</button>
+            <div style="margin-top:18px">
+              <div style="font-size:11px;color:var(--text3);font-weight:700;margin-bottom:8px">TRY EXAMPLES:</div>
+              <div class="scam-eg" onclick="setScam(this)">Congratulations! You won ₹50,000. Send ₹500 processing fee to claim your prize.</div>
+              <div class="scam-eg" onclick="setScam(this)">URGENT: Your bank account will be blocked. Click here to update KYC immediately.</div>
+              <div class="scam-eg" onclick="setScam(this)">Earn ₹5000/day from home! Pay ₹2000 registration fee. Limited slots only.</div>
+            </div>
+          </div>
+          <div id="scamResult">
+            <div style="background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:48px;text-align:center">
+              <div style="font-size:44px;margin-bottom:12px;opacity:0.5">🛡️</div>
+              <div style="color:var(--text3);font-size:14px">Paste a message above to analyze</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="page-tab" id="tab-alerts">
+        <div class="page-heading">🔔 Smart Alerts</div>
+        <div class="page-subheading">Live alerts from your financial data</div>
+        <div id="alertsList"></div>
+      </div>
+
+      <!-- AI CHAT -->
+      <div class="page-tab" id="tab-chat">
+        <div class="page-heading">💬 Financial Assistant</div>
+        <div class="page-subheading">1 AI-powered model + 3 rule-based expert modules</div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:flex-start">
+          <button class="model-btn active" id="mb_finbot" onclick="setModel('finbot')" style="display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:14px;min-width:148px;text-align:left">
+            <div style="display:flex;align-items:center;gap:7px;width:100%">
+              <span style="font-size:17px">🤖</span>
+              <span style="font-weight:700;font-size:13px">FinBot</span>
+              <span style="margin-left:auto;font-size:9px;background:rgba(56,189,248,0.2);color:#38bdf8;border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:0.05em">AI ✦</span>
+            </div>
+            <div style="font-size:11px;color:var(--text3)">General financial advice</div>
+          </button>
+
+          <div style="display:flex;align-items:center;padding:0 2px;font-size:10px;color:var(--text3);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;align-self:center">—</div>
+
+          <button class="model-btn" id="mb_tax" onclick="setModel('tax')" style="display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:14px;min-width:148px;text-align:left">
+            <div style="display:flex;align-items:center;gap:7px;width:100%">
+              <span style="font-size:17px">🧾</span>
+              <span style="font-weight:700;font-size:13px">Tax Module</span>
+              <span style="margin-left:auto;font-size:9px;background:rgba(99,102,241,0.2);color:#a5b4fc;border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:0.05em">RULES</span>
+            </div>
+            <div style="font-size:11px;color:var(--text3)">Old vs New regime calc</div>
+          </button>
+
+          <button class="model-btn" id="mb_scam" onclick="setModel('scam')" style="display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:14px;min-width:148px;text-align:left">
+            <div style="display:flex;align-items:center;gap:7px;width:100%">
+              <span style="font-size:17px">🛡️</span>
+              <span style="font-weight:700;font-size:13px">Scam Guard</span>
+              <span style="margin-left:auto;font-size:9px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:0.05em">RULES</span>
+            </div>
+            <div style="font-size:11px;color:var(--text3)">Fraud pattern detection</div>
+          </button>
+
+          <button class="model-btn" id="mb_budget" onclick="setModel('budget')" style="display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:14px;min-width:148px;text-align:left">
+            <div style="display:flex;align-items:center;gap:7px;width:100%">
+              <span style="font-size:17px">📋</span>
+              <span style="font-weight:700;font-size:13px">Budget Coach</span>
+              <span style="margin-left:auto;font-size:9px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:0.05em">RULES</span>
+            </div>
+            <div style="font-size:11px;color:var(--text3)">50-30-20 budget rules</div>
+          </button>
+        </div>
+
+        <div id="ruleNotice" style="display:none;background:rgba(99,102,241,0.07);border:1px solid rgba(99,102,241,0.18);border-radius:11px;padding:10px 14px;font-size:12px;color:#a5b4fc;margin-bottom:14px;line-height:1.6">
+          ⚙️ <strong>Rule-based module active</strong> — responses use deterministic logic, not AI. Fast, consistent, no API call needed.
+        </div>
+
+        <div class="chat-wrap">
+          <div class="chat-msgs" id="chatMsgs">
+            <div class="bubble ai"><div class="ai-label" style="color:#38bdf8">🤖 FinBot · AI</div><span id="chatWelcome">Hello! I'm FinBot, your AI financial advisor. Ask me anything about savings, investments, budgeting, or your financial goals!</span></div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-in" id="chatIn" placeholder="Ask about your finances..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"/>
+            <button class="chat-send" onclick="sendChat()">Send ↑</button>
+          </div>
+        </div>
+        <div class="chat-chips" id="chatChips"></div>
+      </div>
+
+      <!-- CRISIS MODE -->
+      <div class="page-tab" id="tab-crisis">
+        <div class="crisis-banner">
+          <div style="font-size:22px;margin-bottom:6px">🆘 Crisis Mode Activated</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.7)">You're not alone. Take it one step at a time. Here's your emergency financial action plan.</div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="card-title" style="color:var(--crisis)">Immediate Actions (Days 1-7)</div>
+            <div class="crisis-item"><div class="crisis-num">1</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">Stop all non-essential spending</strong> — no subscriptions, dining, shopping until stable</div></div>
+            <div class="crisis-item"><div class="crisis-num">2</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">List all monthly obligations</strong> — rent, EMI, utilities. Know the exact minimum needed</div></div>
+            <div class="crisis-item"><div class="crisis-num">3</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">Contact lenders immediately</strong> — banks offer EMI moratoriums. Ask before defaulting</div></div>
+            <div class="crisis-item"><div class="crisis-num">4</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">Calculate your runway</strong> — total savings ÷ minimum monthly need = months of safety</div></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:var(--yellow)">Short-Term Plan (Days 8-30)</div>
+            <div class="crisis-item"><div class="crisis-num">5</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">Apply for PM-KISAN / PMJDY</strong> — government schemes provide instant support</div></div>
+            <div class="crisis-item"><div class="crisis-num">6</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">Sell unused assets</strong> — old electronics, gold jewellery, spare vehicle to generate cash</div></div>
+            <div class="crisis-item"><div class="crisis-num">7</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">Freelance or gig work</strong> — Fiverr, Upwork, Swiggy delivery, Urban Company</div></div>
+            <div class="crisis-item"><div class="crisis-num">8</div><div style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--text)">Prioritise food and shelter</strong> — everything else can wait. Health is wealth</div></div>
+          </div>
+        </div>
+        <div class="card mt-5" style="border-left:2px solid var(--green)">
+          <div class="card-title">🆘 Crisis AI Chat — Get Personalised Help</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:14px">Describe your situation and get immediate personalised guidance</div>
+          <div style="display:flex;gap:9px">
+            <input class="chat-in" id="crisisIn" placeholder="e.g. I lost my job and have 2 months EMI pending..." style="flex:1"/>
+            <button class="chat-send" style="background:linear-gradient(135deg,#dc2626,#ef4444)" onclick="sendCrisisChat()">Help Me</button>
+          </div>
+          <div id="crisisResponse" style="margin-top:14px"></div>
+        </div>
+        <div class="card mt-5" style="background:rgba(16,185,129,0.04);border-color:rgba(16,185,129,0.15)">
+          <div class="card-title" style="color:var(--green)">💪 Remember</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.8">Financial crisis is <strong style="color:var(--text)">temporary</strong>. Millions have recovered from zero. The most important step is taking action today — no matter how small. Every ₹100 saved and every skill learned brings you one step closer to stability. <strong style="color:var(--green)">You've got this.</strong></div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mobile-nav">
+    <div class="mn-items">
+      <button class="mn-item active" id="mn_overview" onclick="showTab('overview')"><span class="mn-icon">📊</span><span class="mn-label">Home</span></button>
+      <button class="mn-item" id="mn_expenses" onclick="showTab('expenses')"><span class="mn-icon">💳</span><span class="mn-label">Expenses</span></button>
+      <button class="mn-item" id="mn_tax" onclick="showTab('tax')"><span class="mn-icon">🧾</span><span class="mn-label">Tax</span></button>
+      <button class="mn-item" id="mn_chat" onclick="showTab('chat')"><span class="mn-icon">🤖</span><span class="mn-label">AI Chat</span></button>
+      <button class="mn-item mn-crisis" id="mn_crisis" onclick="showTab('crisis')"><span class="mn-icon">🆘</span><span class="mn-label">Crisis</span></button>
+      <button class="mn-item" onclick="toggleSidebar()"><span class="mn-icon">☰</span><span class="mn-label">More</span></button>
+    </div>
+  </nav>
+
+</div><!-- /screen-dashboard -->
+
+<script>
+// ══════════════════════════════════════════════════
+// CONFIG — replace with your Groq key
+// ══════════════════════════════════════════════════
+const GROQ_KEY = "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";
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+let PROFILE = null;
+let GOALS   = JSON.parse(localStorage.getItem("fa_goals") || "[]");
+let authMode = "login";
+let currentStep = 0;
+let chatBusy = false;
+let activeModel = "finbot";
+let taxChart = null;
+
+const AI_MODELS = {
+  finbot:       { name:"FinBot",       emoji:"🤖", color:"#38bdf8", type:"ai"   },
+  tax:          { name:"Tax Module",   emoji:"🧾", color:"#6366f1", type:"rule" },
+  scam:         { name:"Scam Guard",   emoji:"🛡️", color:"#ef4444", type:"rule" },
+  budget:       { name:"Budget Coach", emoji:"📋", color:"#10b981", type:"rule" },
+};
+
+// ══════════════════════════════════════════════════
+// SCREEN MANAGEMENT
+// ══════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + (id === "login" || id === "register" ? "auth" : id)).classList.add("active");
+  if (id === "login")    switchAuthTab("login");
+  if (id === "register") switchAuthTab("register");
+  if (id === "landing")  setTimeout(initLandingCharts, 200);
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════════════════
+// PERSISTENT LOGIN CHECK
+// ══════════════════════════════════════════════════
+(function() {
+  const saved = localStorage.getItem("fa_profile");
+  if (saved) {
+    try {
+      PROFILE = JSON.parse(saved);
+      if (PROFILE && PROFILE.salary) { showScreen("dashboard"); initDashboard(); return; }
+    } catch {}
+  }
+  showScreen("landing");
+  setTimeout(initLandingCharts, 300);
+})();
+
+// ══════════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════════
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.getElementById("tab-login").classList.toggle("active", mode === "login");
+  document.getElementById("tab-register").classList.toggle("active", mode === "register");
+  document.getElementById("auth-login-fields").style.display    = mode === "login"    ? "block" : "none";
+  document.getElementById("auth-register-fields").style.display = mode === "register" ? "block" : "none";
+  document.getElementById("authBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
+  document.getElementById("auth-switch-text").textContent = mode === "login" ? "Don't have an account? " : "Already have an account? ";
+  document.getElementById("auth-switch-link").textContent = mode === "login" ? "Sign Up" : "Sign In";
+  document.getElementById("auth-err").style.display = "none";
+}
+
+async function handleAuth() {
+  const errEl = document.getElementById("auth-err");
+  const btn   = document.getElementById("authBtn");
+  errEl.style.display = "none";
+
+  if (authMode === "login") {
+    const email = document.getElementById("a-email").value.trim();
+    const pass  = document.getElementById("a-pass").value;
+    if (!email || !pass) { showErr("Please fill all fields."); return; }
+
+    // Simple local auth — check saved user
+    const savedUser = JSON.parse(localStorage.getItem("fa_user") || "null");
+    if (!savedUser || savedUser.email !== email || savedUser.pass !== btoa(pass)) {
+      showErr("Incorrect email or password.");
+      return;
+    }
+    // Logged in — load profile
+    const savedProfile = localStorage.getItem("fa_profile");
+    if (savedProfile) {
+      PROFILE = JSON.parse(savedProfile);
+      showScreen("dashboard");
+      initDashboard();
+    } else {
+      showScreen("setup");
+    }
+
+  } else {
+    const name  = document.getElementById("a-name").value.trim();
+    const email = document.getElementById("a-email2").value.trim();
+    const pass  = document.getElementById("a-pass2").value;
+    if (!name || !email || !pass) { showErr("Please fill all fields."); return; }
+    if (pass.length < 6) { showErr("Password must be at least 6 characters."); return; }
+
+    // Save user locally
+    localStorage.setItem("fa_user", JSON.stringify({ name, email, pass: btoa(pass) }));
+    localStorage.setItem("fa_name", name);
+    showScreen("setup");
+    // Pre-fill name in setup
+    document.getElementById("s_name").value = name;
+  }
+
+  function showErr(msg) { errEl.textContent = "⚠️ " + msg; errEl.style.display = "block"; }
+}
+
+// ══════════════════════════════════════════════════
+// SETUP WIZARD
+// ══════════════════════════════════════════════════
+const n = id => Number(document.getElementById(id)?.value) || 0;
+
+function changeStep(dir) {
+  const newStep = currentStep + dir;
+  if (newStep < 0 || newStep >= 5) return;
+
+  if (currentStep === 0 && dir > 0) {
+    if (!document.getElementById("s_name").value.trim() || !document.getElementById("s_age").value || !document.getElementById("s_city").value.trim()) {
+      alert("Please fill name, age, and city."); return;
+    }
+  }
+  if (currentStep === 1 && dir > 0 && !document.getElementById("s_sal").value) {
+    alert("Please enter your monthly salary."); return;
+  }
+
+  document.getElementById("step" + currentStep).classList.remove("active");
+  document.getElementById("dot"  + currentStep).classList.remove("active");
+  document.getElementById("dot"  + currentStep).classList.add("done");
+
+  currentStep = newStep;
+
+  document.getElementById("step" + currentStep).classList.add("active");
+  document.getElementById("dot"  + currentStep).classList.remove("done");
+  document.getElementById("dot"  + currentStep).classList.add("active");
+
+  document.getElementById("stepCount").textContent = `Step ${currentStep + 1} of 5`;
+  document.getElementById("progFill").style.width  = `${(currentStep / 5) * 100}%`;
+  document.getElementById("backBtn").style.display = currentStep > 0 ? "block" : "none";
+
+  if (currentStep === 4) {
+    document.getElementById("nextBtn").textContent = "🚀 Start My Analysis";
+    document.getElementById("nextBtn").onclick = submitSetup;
+  } else {
+    document.getElementById("nextBtn").textContent = "Next →";
+    document.getElementById("nextBtn").onclick = () => changeStep(1);
+  }
+}
+
+function updateSummary() {
+  const salary  = n("s_sal") + n("s_other");
+  const fixed   = n("s_rent") + n("s_emi") + n("s_ins") + n("s_subs");
+  const variable= n("s_food") + n("s_shop") + n("s_trans") + n("s_ent") + n("s_health");
+  const surplus = salary - fixed - variable;
+  const fmt = v => "₹" + Number(v).toLocaleString("en-IN");
+
+  document.getElementById("prev_income").textContent  = fmt(salary);
+  document.getElementById("prev_fixed").textContent   = fmt(fixed);
+  document.getElementById("prev_var").textContent     = fmt(variable);
+  document.getElementById("prev_surplus").textContent = fmt(surplus);
+  document.getElementById("prev_surplus").style.color = surplus >= 0 ? "var(--green)" : "var(--red)";
+  document.getElementById("summaryBox").style.display = "block";
+}
+document.getElementById("s_sav")?.addEventListener("input", updateSummary);
+document.getElementById("s_inv")?.addEventListener("input", updateSummary);
+
+function submitSetup() {
+  const btn = document.getElementById("nextBtn");
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+
+  PROFILE = {
+    name:          document.getElementById("s_name").value.trim(),
+    age:           n("s_age"),
+    city:          document.getElementById("s_city").value.trim(),
+    occupation:    document.getElementById("s_occ").value.trim() || "Professional",
+    riskTolerance: document.getElementById("s_risk").value,
+    salary:        n("s_sal") + n("s_other"),
+    fixed:         { rent: n("s_rent"), emi: n("s_emi"), insurance: n("s_ins"), subscriptions: n("s_subs") },
+    variable:      { food: n("s_food"), shopping: n("s_shop"), transport: n("s_trans"), entertainment: n("s_ent"), health: n("s_health") },
+    savings:       n("s_sav"),
+    investments:   n("s_inv"),
+  };
+
+  localStorage.setItem("fa_profile", JSON.stringify(PROFILE));
+  showScreen("dashboard");
+  initDashboard();
+}
+
+// ══════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════
+const fmt  = v => Number(v||0).toLocaleString("en-IN");
+const pct  = (a,b) => b>0 ? Math.round((a/b)*100) : 0;
+const sumO = obj => Object.values(obj||{}).reduce((a,b)=>a+(Number(b)||0),0);
+const $    = id => document.getElementById(id);
+const set  = (id, html) => { const e=$(id); if(e) e.innerHTML=html; };
+
+function calcHealth(p, surplus, savRate, debtRatio) {
+  return Math.min(100, Math.max(10, Math.round(
+    (savRate>=20?35:savRate>=10?20:8) +
+    (debtRatio<=20?20:debtRatio<=35?12:5) +
+    ((p.savings||0)>=p.salary*3?25:(p.savings||0)>=p.salary?15:7) +
+    ((p.investments||0)>0?20:5)
+  )));
+}
+
+function alertColor(t) {
+  return t==="danger"?"var(--red)":t==="warn"?"var(--yellow)":t==="success"?"var(--green)":"var(--cyan)";
+}
+
+// ══════════════════════════════════════════════════
+// GROQ AI
+// ══════════════════════════════════════════════════
+async function callGroq(system, user, maxTokens=600) {
+  const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + GROQ_KEY },
+    body: JSON.stringify({
+      model: "llama-3.3-70b-versatile",
+      messages: [{ role:"system", content:system }, { role:"user", content:user }],
+      temperature: 0.7, max_tokens: maxTokens
+    })
+  });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return d.choices?.[0]?.message?.content?.trim() || "";
+}
+
+function extractJSON(text) {
+  const s = text.indexOf("{"), e = text.lastIndexOf("}");
+  if (s===-1||e===-1) throw new Error("No JSON");
+  return JSON.parse(text.substring(s, e+1));
+}
+
+// ══════════════════════════════════════════════════
+// INIT DASHBOARD
+// ══════════════════════════════════════════════════
+function initDashboard() {
+  const p = PROFILE;
+  const tf = sumO(p.fixed), tv = sumO(p.variable);
+  const ts = tf+tv, sur = p.salary-ts;
+  const sr = pct(sur,p.salary), dr = pct(p.fixed?.emi||0,p.salary);
+  const hs = calcHealth(p,sur,sr,dr);
+  const hc = hs>=75?"#10b981":hs>=60?"#38bdf8":hs>=40?"#f59e0b":"#ef4444";
+  const hl = hs>=75?"Excellent 🌟":hs>=60?"Good 👍":hs>=40?"Fair ⚠️":"Needs Work 🔴";
+
+  // Sidebar / topbar
+  set("sbAvatar",    p.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase());
+  set("sbName",      p.name);
+  set("welcomePill", "👋 Welcome, "+p.name+"!");
+  set("topbarSub",   p.occupation+" · "+p.city);
+
+  // KPIs
+  set("kpi_income",     "₹"+fmt(p.salary));
+  set("kpi_income_sub", p.occupation);
+  set("kpi_expense",    "₹"+fmt(ts));
+  set("kpi_expense_sub",pct(ts,p.salary)+"% of income");
+  set("kpi_surplus",    "₹"+fmt(sur));
+  set("kpi_surplus_sub",sr+"% savings rate");
+  set("kpi_health",     hs+"/100");
+  set("kpi_health_sub", hl);
+
+  // Score ring
+  const circ=2*Math.PI*42, fill=(hs/100)*circ;
+  const arc=$("scoreArc");
+  if(arc){arc.setAttribute("stroke",hc);arc.setAttribute("stroke-dasharray",fill+" "+(circ-fill));}
+  set("scoreText",hs); $("scoreText")?.setAttribute("fill",hc);
+
+  set("healthBreakdown",[
+    {l:"Savings Rate",v:sr+"%",   ok:sr>=20},
+    {l:"Debt Ratio",  v:dr+"%",   ok:dr<=30},
+    {l:"Emerg. Fund", v:(p.savings||0)>=p.salary*3?"✓ Good":"✗ Low",ok:(p.savings||0)>=p.salary*3},
+    {l:"Investing",   v:(p.investments||0)>0?"Active":"None",ok:(p.investments||0)>0},
+  ].map(r=>`<div style="display:flex;justify-content:space-between;gap:14px;font-size:11px;margin-bottom:5px"><span style="color:var(--text3)">${r.l}</span><span style="color:${r.ok?"var(--green)":"var(--yellow)"};font-weight:700">${r.v}</span></div>`).join(""));
+
+  // Charts
+  buildDonut([tf,tv,Math.max(0,sur),p.investments||0]);
+  buildBar(ts,sur,p.salary);
+  buildExpRows("fixedExp",p.fixed,tf,"#8b5cf6");
+  buildExpRows("varExp",p.variable,tv,"#f59e0b");
+
+  // Forecast
+  set("forecastCards",[
+    {l:"Projected Spend",v:"₹"+fmt(Math.round(ts*1.05)),c:"var(--yellow)"},
+    {l:"Overspend Risk",  v:ts>p.salary*0.85?"High 74%":ts>p.salary*0.7?"Medium 42%":"Low 18%",c:ts>p.salary*0.85?"var(--red)":ts>p.salary*0.7?"var(--yellow)":"var(--green)"},
+    {l:"Safe Daily Budget",v:"₹"+fmt(Math.round(Math.max(0,sur)/30)),c:"var(--green)"},
+    {l:"Monthly Surplus",  v:"₹"+fmt(Math.max(0,sur)),c:"var(--cyan)"},
+  ].map(f=>`<div><div style="font-size:10px;color:var(--text3);margin-bottom:4px">${f.l}</div><div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:${f.c}">₹${f.v.startsWith("₹")?f.v.slice(1):f.v}</div></div>`).join(""));
+
+  if(sur<p.salary*0.2) set("forecastAlert",`<div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:12px;font-size:12px;color:#fbbf24">⚠️ Savings rate ${sr}% is below 20% target. Cut ₹${fmt(Math.abs(Math.round(p.salary*0.2-sur)))}/mo to reach goal.</div>`);
+
+  // Budget sub
+  set("budgetSub","50-30-20 plan for ₹"+fmt(p.salary)+"/mo income");
+  set("budgetCurrentGrid",[...Object.entries(p.fixed).map(([k,v])=>({k,v,c:"#8b5cf6"})),...Object.entries(p.variable).map(([k,v])=>({k,v,c:"#f59e0b"}))].map(e=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px"><span style="font-size:13px;color:var(--text2);text-transform:capitalize">${e.k}</span><span style="font-size:13px;font-weight:700;color:${e.c}">₹${fmt(e.v)}</span></div>`).join(""));
+
+  // Advisor sub
+  set("advisorSub","For "+p.name+" · "+p.riskTolerance+" risk · ₹"+fmt(Math.max(0,sur))+"/mo surplus");
+
+  // Alerts
+  const alerts = buildAlerts(p,tf,tv,sur,sr,dr);
+  $("alertCount").textContent = alerts.filter(a=>a.type!=="success").length;
+  set("alertsList", alerts.length ? alerts.map((a,i)=>`<div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-left:3px solid ${alertColor(a.type)};border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;animation:fadeUp 0.3s ease ${i*0.07}s both"><div style="font-size:20px">${a.icon}</div><div style="flex:1"><div style="font-size:13px;color:var(--text);margin-bottom:3px">${a.msg}</div><div style="font-size:11px;color:var(--text3)">${a.time}</div></div><span class="badge badge-${a.type}">${a.type}</span></div>`).join("") : `<div class="card" style="text-align:center;padding:36px"><div style="font-size:32px;margin-bottom:10px">✅</div><div style="color:var(--green);font-weight:600">All clear — finances look healthy!</div></div>`);
+
+  // Chat welcome
+  set("chatWelcome",`Hello ${p.name}! 👋 Income ₹${fmt(p.salary)}/mo · ${sr}% savings rate · Health ${hs}/100. Ask me anything!`);
+  set("chatChips",[
+    {q:"Am I saving enough?",m:"finbot"},
+    {q:"How to invest my surplus?",m:"finbot"},
+    {q:"Check: You won ₹50,000 lottery prize...",m:"scam"},
+    {q:"How should I split my salary?",m:"budget"},
+    {q:"What tax regime suits me?",m:"tax"}
+  ].map(({q,m})=>`<button class="chip" onclick="setModel('${m}');setChat('${q}')">${q}</button>`).join(""));
+
+  // Tax tips
+  set("taxTips",[
+    {i:"💰",t:`Invest ₹1,50,000 in ELSS/PPF under 80C to save up to ₹${fmt(Math.round(150000*0.3))} in tax.`},
+    {i:"🏥",t:"Buy health insurance ₹25,000/year to claim Section 80D deduction."},
+    {i:"📊",t:"NPS ₹50,000 under 80CCD(1B) gives extra deduction beyond 80C limit."},
+    {i:"🏠",t:"Pay rent? Claim HRA exemption to significantly reduce taxable income."},
+    {i:"📚",t:"Education loan interest? Claim under Section 80E for up to 8 years."},
+  ].map(tip=>`<div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><span style="font-size:18px">${tip.i}</span><span style="font-size:13px;color:var(--text2);line-height:1.6">${tip.t}</span></div>`).join(""));
+
+  // Expense tables
+  renderExpTables();
+  renderGoals();
+}
+
+// ══════════════════════════════════════════════════
+// CHARTS
+// ══════════════════════════════════════════════════
+let donutInst=null, barInst=null;
+
+function buildDonut(data) {
+  const ctx=$("donutChart")?.getContext("2d");
+  if(!ctx)return;
+  if(donutInst)donutInst.destroy();
+  donutInst=new Chart(ctx,{type:"doughnut",data:{labels:["Fixed","Variable","Surplus","Invested"],datasets:[{data,backgroundColor:["#6366f1","#f59e0b","#10b981","#06b6d4"],borderWidth:0}]},options:{plugins:{legend:{labels:{color:"#8896b3",font:{size:10}}}},cutout:"68%"}});
+}
+
+function buildBar(ts,sur,salary) {
+  const ctx=$("barChart")?.getContext("2d");
+  if(!ctx)return;
+  if(barInst)barInst.destroy();
+  const months=["Oct","Nov","Dec","Jan","Feb","Mar"];
+  barInst=new Chart(ctx,{type:"bar",data:{labels:months,datasets:[{label:"Expenses",data:months.map(()=>Math.round(ts*(0.9+Math.random()*0.2))),backgroundColor:"rgba(99,102,241,0.7)",borderRadius:4},{label:"Surplus",data:months.map(()=>Math.round(Math.max(0,sur)*(0.8+Math.random()*0.4))),backgroundColor:"rgba(16,185,129,0.7)",borderRadius:4}]},options:{plugins:{legend:{labels:{color:"#8896b3",font:{size:10}}}},scales:{x:{ticks:{color:"#64748b"}},y:{ticks:{color:"#64748b"}}}}});
+}
+
+let analyticsInited=false;
+function renderAnalyticsCharts() {
+  if(analyticsInited)return;
+  analyticsInited=true;
+  const p=PROFILE;
+  const tf=sumO(p.fixed),tv=sumO(p.variable),sur=Math.max(0,p.salary-tf-tv),sr=pct(sur,p.salary);
+
+  const labels=[...Object.keys(p.fixed),...Object.keys(p.variable)];
+  const vals=[...Object.values(p.fixed),...Object.values(p.variable)].map(Number);
+  const colors=["#6366f1","#8b5cf6","#a78bfa","#c4b5fd","#f59e0b","#fbbf24","#fcd34d","#10b981","#34d399","#06b6d4"];
+
+  const pie=$("spendPie")?.getContext("2d");
+  if(pie)new Chart(pie,{type:"pie",data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:0}]},options:{plugins:{legend:{labels:{color:"#8896b3",font:{size:9}}}}}});
+
+  const fv=$("fvChart")?.getContext("2d");
+  if(fv)new Chart(fv,{type:"doughnut",data:{labels:["Fixed","Variable"],datasets:[{data:[tf,tv],backgroundColor:["#6366f1","#f59e0b"],borderWidth:0}]},options:{plugins:{legend:{labels:{color:"#8896b3"}}},cutout:"65%"}});
+
+  const g=$("gaugeChart")?.getContext("2d");
+  if(g){new Chart(g,{type:"doughnut",data:{datasets:[{data:[sr,100-sr,100],backgroundColor:["#10b981","#1e293b","transparent"],borderWidth:0}]},options:{circumference:180,rotation:270,cutout:"75%",plugins:{legend:{display:false}}}});
+  set("gaugeLabel",`<span style="color:${sr>=20?"var(--green)":"var(--yellow)"}">${sr}% Savings Rate</span><br><span style="font-size:11px;color:var(--text3)">Target: 20%+</span>`);}
+
+  const id=$("incDist")?.getContext("2d");
+  if(id)new Chart(id,{type:"bar",data:{labels:["Fixed","Variable","Surplus","Invested"],datasets:[{data:[tf,tv,sur,p.investments||0],backgroundColor:["#6366f1","#f59e0b","#10b981","#06b6d4"],borderRadius:6,borderWidth:0}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#64748b",callback:v=>"₹"+Number(v).toLocaleString()}},y:{ticks:{color:"#94a3b8"}}}}});
+
+  const tr=$("trendChart")?.getContext("2d");
+  const months=["Oct","Nov","Dec","Jan","Feb","Mar"];
+  const ts=tf+tv;
+  if(tr)new Chart(tr,{type:"line",data:{labels:months,datasets:[{label:"Expenses",data:months.map(()=>Math.round(ts*(0.85+Math.random()*0.3))),borderColor:"#6366f1",backgroundColor:"rgba(99,102,241,0.08)",tension:0.4,fill:true},{label:"Surplus",data:months.map(()=>Math.round(Math.max(0,sur)*(0.8+Math.random()*0.4))),borderColor:"#10b981",backgroundColor:"rgba(16,185,129,0.08)",tension:0.4,fill:true}]},options:{plugins:{legend:{labels:{color:"#8896b3",font:{size:10}}}},scales:{x:{ticks:{color:"#64748b"}},y:{ticks:{color:"#64748b",callback:v=>"₹"+Math.round(v/1000)+"K"}}}}});
+}
+
+// ══════════════════════════════════════════════════
+// EXPENSE MANAGER
+// ══════════════════════════════════════════════════
+function buildExpRows(id,obj,total,color) {
+  set(id, Object.entries(obj||{}).map(([k,v])=>`
+    <div class="exp-row">
+      <span style="font-size:13px;color:var(--text2);text-transform:capitalize">${k}</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="bar-track" style="width:70px"><div class="bar-fill" style="width:${total>0?Math.min(100,Math.round((v/total)*100)):0}%;background:${color}"></div></div>
+        <span style="font-size:13px;font-weight:700;color:${color};min-width:65px;text-align:right">₹${fmt(v)}</span>
+      </div>
+    </div>`).join("")+`<div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Total</span><span style="font-weight:700;color:${color}">₹${fmt(total)}</span></div>`);
+}
+
+function renderExpTables() {
+  const p=PROFILE;
+  const mkRows=(obj,cat,color)=>Object.entries(obj||{}).map(([k,v])=>`
+    <div class="exp-row">
+      <span style="font-size:13px;color:var(--text2);text-transform:capitalize">${k}</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:13px;font-weight:700;color:${color}">₹${fmt(v)}</span>
+        <button class="del-btn" onclick="deleteExp('${cat}','${k}')">✕</button>
+      </div>
+    </div>`).join("")||`<div style="font-size:13px;color:var(--text3);padding:10px 0">No expenses added yet.</div>`;
+
+  set("fixedTable",  mkRows(p.fixed,   "fixed",   "#8b5cf6"));
+  set("varTable",    mkRows(p.variable,"variable","#f59e0b"));
+  set("fixedTotal",  "Total: ₹"+fmt(sumO(p.fixed)));
+  set("varTotal",    "Total: ₹"+fmt(sumO(p.variable)));
+}
+
+function addExpense() {
+  const name  = $("exp_name")?.value.trim();
+  const amount= Number($("exp_amount")?.value);
+  const cat   = $("exp_cat")?.value;
+  const msgEl = $("expMsg");
+  if(!name||!amount){showExpMsg("Enter name and amount.","var(--red)");return;}
+  const key = name.toLowerCase().replace(/\s+/g,"_");
+  PROFILE[cat][key] = amount;
+  saveProfile();
+  $("exp_name").value=""; $("exp_amount").value="";
+  renderExpTables();
+  initDashboard();
+  showExpMsg("✅ "+name+" (₹"+fmt(amount)+") added!","var(--green)");
+}
+
+function deleteExp(cat,key) {
+  if(!confirm(`Delete "${key}"?`))return;
+  delete PROFILE[cat][key];
+  saveProfile();
+  renderExpTables();
+  initDashboard();
+}
+
+function showExpMsg(msg,color){const e=$("expMsg");e.textContent=msg;e.style.color=color;e.style.display="block";setTimeout(()=>e.style.display="none",3000);}
+
+// ══════════════════════════════════════════════════
+// GOALS
+// ══════════════════════════════════════════════════
+function addGoal() {
+  const name  = $("goal_name")?.value.trim();
+  const target= Number($("goal_target")?.value);
+  const saved = Number($("goal_saved")?.value)||0;
+  if(!name||!target){alert("Please fill goal name and target.");return;}
+  GOALS.push({id:Date.now(),name,target,saved,date:new Date().toLocaleDateString()});
+  localStorage.setItem("fa_goals",JSON.stringify(GOALS));
+  $("goal_name").value="";$("goal_target").value="";$("goal_saved").value="";
+  renderGoals();
+}
+
+function deleteGoal(id){GOALS=GOALS.filter(g=>g.id!==id);localStorage.setItem("fa_goals",JSON.stringify(GOALS));renderGoals();}
+
+function renderGoals() {
+  const p=PROFILE;
+  const sur=Math.max(0,p.salary-sumO(p.fixed)-sumO(p.variable));
+  if(!GOALS.length){set("goalsList",`<div class="card" style="text-align:center;padding:32px;opacity:0.6"><div style="font-size:30px;margin-bottom:8px">🎯</div><div style="color:var(--text3)">No goals yet — add your first goal above!</div></div>`);return;}
+  set("goalsList",GOALS.map(g=>{
+    const p2=Math.min(100,Math.round((g.saved/g.target)*100));
+    const rem=Math.max(0,g.target-g.saved);
+    const months=sur>0?Math.ceil(rem/sur):"∞";
+    const c=p2>=80?"var(--green)":p2>=40?"var(--cyan)":"var(--yellow)";
+    return`<div class="goal-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-size:15px;font-weight:700">${g.name}</div><button class="del-btn" onclick="deleteGoal(${g.id})">✕</button></div><div style="font-size:12px;color:var(--text3);margin-bottom:10px">₹${fmt(g.saved)} of ₹${fmt(g.target)} · ${months} months at current surplus</div><div style="height:7px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;margin-bottom:6px"><div style="height:100%;width:${p2}%;background:${c};border-radius:4px;transition:width 1s ease"></div></div><div style="font-size:12px;font-weight:700;color:${c}">${p2}% complete</div></div>`;
+  }).join(""));
+}
+
+// ══════════════════════════════════════════════════
+// AI BUDGET
+// ══════════════════════════════════════════════════
+async function generateBudget() {
+  const btn=$("genBudgetBtn");
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Generating...';
+  try {
+    const p=PROFILE;
+    const sys=`You are a financial planning AI. Respond ONLY in valid JSON no markdown: {"needs":{"amount":0,"items":{"cat":0}},"wants":{"amount":0,"items":{"cat":0}},"savings":{"amount":0,"items":{"cat":0}},"insight":"text","adjustment":"text"}`;
+    const prompt=`50-30-20 budget for ${p.name} salary ₹${p.salary}. Fixed: rent ₹${p.fixed?.rent||0} EMI ₹${p.fixed?.emi||0} insurance ₹${p.fixed?.insurance||0} subscriptions ₹${p.fixed?.subscriptions||0}. Variable: food ₹${p.variable?.food||0} shopping ₹${p.variable?.shopping||0} transport ₹${p.variable?.transport||0} entertainment ₹${p.variable?.entertainment||0} health ₹${p.variable?.health||0}.`;
+    const reply=await callGroq(sys,prompt,800);
+    let b;try{b=extractJSON(reply);}catch{b=fallbackBudget(p);}
+    $("budgetResult").style.display="block";
+    set("budgetCols",[{key:"needs",label:"NEEDS (50%)",color:"#6366f1",target:p.salary*0.5},{key:"wants",label:"WANTS (30%)",color:"#f59e0b",target:p.salary*0.3},{key:"savings",label:"SAVINGS (20%)",color:"#10b981",target:p.salary*0.2}].map(col=>`<div class="card" style="border-top:2px solid ${col.color}"><div class="card-title">${col.label}</div><div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:${col.color};margin-bottom:6px">₹${fmt(b[col.key]?.amount||0)}</div><div style="font-size:11px;color:var(--text3);margin-bottom:10px">Target: ₹${fmt(col.target)}</div>${b[col.key]?.items?Object.entries(b[col.key].items).map(([cat,amt])=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--text3)">${cat}</span><span style="font-weight:600">₹${fmt(Number(amt))}</span></div>`).join(""):""}</div>`).join(""));
+    set("budgetInsight",`<div class="card-title">💡 AI Insights</div><div style="font-size:13px;color:var(--text2);margin-bottom:8px">💡 ${b.insight||""}</div><div style="font-size:13px;color:var(--text2)">🎯 ${b.adjustment||""}</div>`);
+  } catch(e){alert("Budget generation failed. Check your Groq API key.");}
+  btn.disabled=false;btn.innerHTML="✦ Regenerate Budget";
+}
+
+function fallbackBudget(p){const s=p.salary;return{needs:{amount:Math.round(s*0.5),items:{"Rent & Housing":p.fixed?.rent||0,EMI:p.fixed?.emi||0,Food:p.variable?.food||0,Transport:p.variable?.transport||0}},wants:{amount:Math.round(s*0.3),items:{Shopping:p.variable?.shopping||0,Entertainment:p.variable?.entertainment||0,Subscriptions:p.fixed?.subscriptions||0}},savings:{amount:Math.round(s*0.2),items:{"Emergency Fund":Math.round(s*0.1),SIP:Math.round(s*0.1)}},insight:`Target savings ₹${fmt(Math.round(s*0.2))}/mo (20% of ₹${fmt(s)}).`,adjustment:"Transfer savings automatically on salary day before spending."}}
+
+// ══════════════════════════════════════════════════
+// INVEST ADVISOR
+// ══════════════════════════════════════════════════
+async function getAdvice() {
+  const btn=$("genAdviceBtn");
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Analysing...';
+  try {
+    const p=PROFILE;
+    const tf=sumO(p.fixed),tv=sumO(p.variable),sur=Math.max(0,p.salary-tf-tv);
+    const sys=`You are an Indian investment advisor. Respond ONLY in valid JSON no markdown: {"emergency_fund":{"current":0,"target":0,"status":"low"},"sip":{"recommended_amount":0,"suggested_funds":["f1","f2","f3"]},"fd":{"recommended_amount":0,"suggested_duration":"12 months"},"insights":["i1","i2","i3"]}`;
+    const prompt=`${p.name} age ${p.age} ${p.occupation} salary ₹${p.salary} expenses ₹${tf+tv} surplus ₹${sur} savings ₹${p.savings||0} investments ₹${p.investments||0} risk ${p.riskTolerance}.`;
+    const reply=await callGroq(sys,prompt,800);
+    let a;try{a=extractJSON(reply);}catch{a=fallbackAdvice(p,sur);}
+    $("adviceResult").style.display="block";
+    const efPct=Math.min(100,Math.round((a.emergency_fund.current/a.emergency_fund.target)*100));
+    const efC=a.emergency_fund.status==="ok"?"var(--green)":a.emergency_fund.status==="low"?"var(--yellow)":"var(--red)";
+    set("adviceCards",`<div class="card" style="border-top:2px solid var(--cyan)"><div class="card-title">🏦 Emergency Fund</div><div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:var(--cyan);margin-bottom:6px">₹${fmt(a.emergency_fund.current)}</div><div style="font-size:12px;color:var(--text3)">Target: ₹${fmt(a.emergency_fund.target)}</div><div style="height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;margin:8px 0"><div style="height:100%;width:${efPct}%;background:var(--cyan);border-radius:3px"></div></div><div style="font-size:11px;color:var(--text3)">${efPct}% · <span style="color:${efC}">${a.emergency_fund.status}</span></div></div><div class="card" style="border-top:2px solid var(--green)"><div class="card-title">📈 Monthly SIP</div><div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:var(--green);margin-bottom:8px">₹${fmt(a.sip.recommended_amount)}/mo</div>${(a.sip.suggested_funds||[]).map(f=>`<div style="font-size:12px;color:var(--text3);padding:4px 0 4px 10px;border-left:2px solid var(--green);margin-bottom:4px">${f}</div>`).join("")}</div><div class="card" style="border-top:2px solid var(--purple)"><div class="card-title">🔒 Fixed Deposit</div><div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:var(--purple);margin-bottom:6px">₹${fmt(a.fd.recommended_amount)}/mo</div><div style="font-size:12px;color:var(--text3)">Duration: ${a.fd.suggested_duration}</div><div style="font-size:12px;color:var(--text3);margin-top:4px">~6.5% p.a. return</div></div>`);
+    set("adviceInsights",`<div class="card-title">💡 Personalised Insights</div>${(a.insights||[]).map(i=>`<div style="font-size:13px;color:var(--text2);padding:7px 0 7px 13px;border-left:2px solid var(--purple);margin-bottom:7px;line-height:1.5">💡 ${i}</div>`).join("")}`);
+  } catch(e){alert("Investment advice failed. Check your Groq API key.");}
+  btn.disabled=false;btn.innerHTML="✦ Regenerate Strategy";
+}
+
+function fallbackAdvice(p,sur){const funds=p.riskTolerance==="high"?["Mirae Asset Large Cap","Axis Small Cap","Parag Parikh Flexi Cap"]:p.riskTolerance==="low"?["SBI Conservative Hybrid","HDFC Short Duration","ICICI Pru Liquid"]:["Mirae Asset Large Cap","Parag Parikh Flexi Cap","HDFC Balanced Advantage"];return{emergency_fund:{current:p.savings||0,target:p.salary*6,status:(p.savings||0)>=p.salary*6?"ok":(p.savings||0)>=p.salary*3?"low":"critical"},sip:{recommended_amount:Math.max(500,Math.round(sur*0.4)),suggested_funds:funds},fd:{recommended_amount:Math.max(500,Math.round(sur*0.2)),suggested_duration:"12 months"},insights:[`Build emergency fund to ₹${fmt(p.salary*3)} before aggressive investing.`,`${p.riskTolerance} risk: SIP ₹${fmt(Math.max(500,Math.round(sur*0.4)))}/mo is optimal.`,`At ${p.age}, you have ${65-p.age} years for compounding — start now.`]};}
+
+// ══════════════════════════════════════════════════
+// SCAM DETECTOR
+// ══════════════════════════════════════════════════
+async function analyzeScam() {
+  const text=$("scamInput")?.value.trim();
+  if(!text){alert("Please enter a message.");return;}
+  const btn=$("scamBtn");
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Analyzing...';
+  try {
+    const sys=`You are a scam detector for India. Respond ONLY in valid JSON no markdown: {"verdict":"SCAM","confidence":95,"type":"phishing","reasons":["r1","r2","r3"],"warning":"text"} verdict = SCAM, SUSPICIOUS, or SAFE`;
+    const reply=await callGroq(sys,"Analyze: "+text,500);
+    let r;try{r=extractJSON(reply);}catch{r={verdict:"SUSPICIOUS",confidence:60,type:"unknown",reasons:["Exercise caution","Never share OTP","Verify sender"],warning:"Be careful."}}
+    const color=r.verdict==="SCAM"?"var(--red)":r.verdict==="SUSPICIOUS"?"var(--yellow)":"var(--green)";
+    const emoji=r.verdict==="SCAM"?"🚨":r.verdict==="SUSPICIOUS"?"⚠️":"✅";
+    set("scamResult",`<div class="card" style="border-top:3px solid ${color}"><div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:${color};margin-bottom:5px">${emoji} ${r.verdict==="SCAM"?"SCAM DETECTED":r.verdict}</div><div style="font-size:13px;color:var(--text3);margin-bottom:12px">Type: ${r.type} · Confidence: ${r.confidence}%</div>${r.warning?`<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:10px;font-size:13px;color:#fca5a5;margin-bottom:12px">⛔ ${r.warning}</div>`:""}<div class="card-title">Red Flags</div>${(r.reasons||[]).map(reason=>`<div style="font-size:12px;color:var(--text2);padding:5px 0 5px 12px;border-left:2px solid var(--red);margin-bottom:5px">${reason}</div>`).join("")}</div>`);
+  } catch{alert("Analysis failed. Check your Groq API key.");}
+  btn.disabled=false;btn.innerHTML="🔍 Analyze";
+}
+
+function setScam(el){$("scamInput").value=el.textContent;set("scamResult",`<div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;padding:36px;text-align:center;opacity:0.5"><div style="font-size:36px;margin-bottom:10px">🛡️</div><div style="color:var(--text3)">Click Analyze to check</div></div>`);}
+
+// ══════════════════════════════════════════════════
+// AI CHAT
+// ══════════════════════════════════════════════════
+function setModel(id) {
+  activeModel=id;
+  document.querySelectorAll(".model-btn").forEach(b=>b.classList.remove("active"));
+  $("mb_"+id)?.classList.add("active");
+  const isRule=AI_MODELS[id]?.type==="rule";
+  const notice=$("ruleNotice");
+  if(notice) notice.style.display=isRule?"block":"none";
+  // Update placeholder and welcome hint
+  const m=AI_MODELS[id];
+  const placeholders={finbot:"Ask about savings, investments, goals...",tax:"e.g. My income is ₹12L, what are my taxes?",scam:"Paste a suspicious message to check...",budget:"e.g. How should I split my ₹60,000 salary?"};
+  const chatIn=$("chatIn");
+  if(chatIn) chatIn.placeholder=placeholders[id]||"Ask about your finances...";
+}
+
+// Rule-based response engine
+function ruleResponse(model, msg, p) {
+  const tf=sumO(p.fixed), tv=sumO(p.variable), sur=Math.max(0,p.salary-tf-tv), sr=pct(sur,p.salary);
+  const m=msg.toLowerCase();
+
+  if(model==="tax") {
+    const annual=p.salary*12;
+    const oldDed=50000+150000; // std + 80C estimate
+    const oldTaxable=Math.max(0,annual-oldDed);
+    function oldSlab(t){if(t<=250000)return 0;if(t<=500000)return Math.round((t-250000)*0.05);if(t<=1000000)return 12500+Math.round((t-500000)*0.2);return 112500+Math.round((t-1000000)*0.3);}
+    function newSlab(t){if(t<=300000)return 0;if(t<=700000)return Math.round((t-300000)*0.05);if(t<=1000000)return 20000+Math.round((t-700000)*0.1);if(t<=1200000)return 50000+Math.round((t-1000000)*0.15);if(t<=1500000)return 80000+Math.round((t-1200000)*0.2);return 140000+Math.round((t-1500000)*0.3);}
+    const newDed=75000, newTaxable=Math.max(0,annual-newDed);
+    const oldTax=oldSlab(oldTaxable), newTax=newSlab(newTaxable);
+    const oldTotal=Math.round(oldTax*1.04), newTotal=Math.round(newTax*1.04);
+    const better=newTotal<=oldTotal?"New Regime":"Old Regime";
+    const saving=Math.abs(oldTotal-newTotal);
+    return `📊 Tax estimate for ${p.name} (₹${fmt(p.salary)}/mo = ₹${fmt(annual)}/yr):
+
+🔵 Old Regime: ₹${fmt(oldTotal)}/yr (₹${fmt(Math.round(oldTotal/12))}/mo)
+🟢 New Regime: ₹${fmt(newTotal)}/yr (₹${fmt(Math.round(newTotal/12))}/mo)
+
+✅ ${better} saves you ₹${fmt(saving)}/year.
+
+💡 For detailed deduction planning, use the Tax Calculator tab.`;
+  }
+
+  if(model==="scam") {
+    const redFlags=["prize","won","lottery","claim","otp","send money","processing fee","registration fee","verify","urgent","blocked","limited time","guaranteed","100%","risk free","whatsapp","telegram","job offer","work from home","investment return","double","triple"];
+    const safeKeywords=["bank statement","sip","mutual fund","fd","insurance","salary","emi","budget"];
+    const flagsFound=redFlags.filter(f=>m.includes(f));
+    const isSafe=safeKeywords.some(k=>m.includes(k))&&flagsFound.length===0;
+    if(flagsFound.length>=2) return `🚨 HIGH RISK — Likely SCAM detected!
+
+Red flags found: ${flagsFound.slice(0,4).map(f=>`"${f}"`).join(", ")}
+
+⛔ Never share OTP, Aadhaar, or pay any upfront fee.
+📞 Report to cybercrime.gov.in or call 1930.`;
+    if(flagsFound.length===1) return `⚠️ SUSPICIOUS — Proceed with caution.
+
+Flag found: "${flagsFound[0]}"
+
+Verify the sender independently before taking any action. Don't click unknown links.`;
+    if(isSafe) return `✅ Appears SAFE based on keyword analysis.
+
+No common scam patterns detected. Always verify through official channels.`;
+    return `🔍 Analysis complete. No strong scam signals detected for "${msg.substring(0,60)}..."
+
+💡 When in doubt: never share OTPs, never pay upfront fees, always verify via official numbers. Use the Scam Detector tab for deeper AI analysis.`;
+  }
+
+  if(model==="budget") {
+    const needs=tf, wants=tv, savings=sur;
+    const targetNeeds=p.salary*0.5, targetWants=p.salary*0.3, targetSavings=p.salary*0.2;
+    const needsStatus=needs<=targetNeeds?"✅ On track":"⚠️ Over budget";
+    const wantsStatus=wants<=targetWants?"✅ On track":"⚠️ Over budget";
+    const savingsStatus=savings>=targetSavings?"✅ On track":"❌ Below target";
+    return `📋 50-30-20 Budget Analysis for ${p.name}:
+
+Income: ₹${fmt(p.salary)}/mo
+
+🏠 NEEDS (50% = ₹${fmt(targetNeeds)})
+   Actual: ₹${fmt(needs)} ${needsStatus}
+
+🛍️ WANTS (30% = ₹${fmt(targetWants)})
+   Actual: ₹${fmt(wants)} ${wantsStatus}
+
+💰 SAVINGS (20% = ₹${fmt(targetSavings)})
+   Actual: ₹${fmt(savings)} ${savingsStatus}
+
+${savings<targetSavings?`💡 Cut wants by ₹${fmt(Math.round(targetSavings-savings))} to hit 20% savings.`:`🎉 Great! You're saving ${sr}% — above the 20% target!`}`;
+  }
+
+  return "Please use FinBot (AI) for general questions.";
+}
+
+async function sendChat() {
+  if(chatBusy)return;
+  const input=$("chatIn"),msg=input.value.trim();
+  if(!msg)return;
+  input.value="";chatBusy=true;
+  $("chatMsgs").innerHTML+=`<div class="bubble user">${msg}</div>`;
+  const m=AI_MODELS[activeModel];
+  const tid="t"+Date.now();
+  const modeLabel=m.type==="ai"?"AI":"Rules";
+  $("chatMsgs").innerHTML+=`<div class="bubble ai" id="${tid}"><div class="ai-label">${m.emoji} ${m.name} · ${modeLabel}</div><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  scrollChat();
+
+  if(m.type==="rule") {
+    // Rule-based: instant response, no API
+    await new Promise(r=>setTimeout(r,600)); // brief pause for UX
+    const reply=ruleResponse(activeModel,msg,PROFILE);
+    document.getElementById(tid)?.remove();
+    const bubble=document.createElement("div");
+    bubble.className="bubble ai";
+    bubble.innerHTML=`<div class="ai-label" style="color:${m.color}">${m.emoji} ${m.name} <span style="opacity:0.6;font-size:9px">· RULE-BASED</span></div><span class="reply-text" style="white-space:pre-line"></span>`;
+    $("chatMsgs").appendChild(bubble);
+    bubble.querySelector(".reply-text").textContent=reply;
+    chatBusy=false;scrollChat();
+    return;
+  }
+
+  // AI model (FinBot)
+  try {
+    const p=PROFILE,tf=sumO(p.fixed),tv=sumO(p.variable),sur=p.salary-tf-tv,sr=pct(sur,p.salary);
+    const sys=`You are FinBot, a friendly Indian financial advisor. User: ${p.name} age ${p.age} ${p.occupation} ${p.city}. Salary ₹${p.salary}/mo, surplus ₹${sur}/mo (${sr}% savings rate), savings ₹${p.savings||0}, investments ₹${p.investments||0}, risk tolerance: ${p.riskTolerance}. Answer clearly in 2-4 sentences using ₹ amounts where relevant.`;
+    const reply=await callGroq(sys,msg);
+    document.getElementById(tid)?.remove();
+    const bubble=document.createElement("div");
+    bubble.className="bubble ai";
+    bubble.innerHTML=`<div class="ai-label" style="color:${m.color}">${m.emoji} ${m.name} <span style="opacity:0.6;font-size:9px">· AI</span></div><span class="reply-text"></span>`;
+    $("chatMsgs").appendChild(bubble);
+    const replyEl=bubble.querySelector(".reply-text");
+    const words=(reply||"Please try again.").split(" ");
+    let i=0;
+    const iv=setInterval(()=>{if(i<words.length){replyEl.textContent+=(i>0?" ":"")+words[i++];scrollChat();}else clearInterval(iv);},35);
+  } catch{document.getElementById(tid)?.remove();$("chatMsgs").innerHTML+=`<div class="bubble ai"><div class="ai-label">⚠️ Error</div>Could not connect. Check Groq API key.</div>`;}
+  chatBusy=false;scrollChat();
+}
+
+async function sendCrisisChat() {
+  const input=$("crisisIn"),msg=input.value.trim();
+  if(!msg)return;
+  input.value="";
+  set("crisisResponse",`<div style="display:flex;gap:8px;align-items:center;color:var(--text3);font-size:13px"><div class="typing-dots"><span></span><span></span><span></span></div> Getting help...</div>`);
+  try {
+    const sys=`You are a compassionate financial crisis counsellor for India. Give immediate, practical, specific advice for someone in financial crisis. Include government schemes (PM-KISAN, PMJDY, etc.), legal options, and step-by-step actions. Be empathetic but practical. Answer in 4-6 sentences.`;
+    const reply=await callGroq(sys,msg,600);
+    set("crisisResponse",`<div style="background:rgba(255,61,61,0.05);border:1px solid rgba(255,61,61,0.15);border-radius:10px;padding:14px;font-size:13px;color:var(--text2);line-height:1.7">${reply}</div>`);
+  } catch{set("crisisResponse",`<div style="font-size:13px;color:var(--red)">Could not connect. Check Groq API key.</div>`);}
+}
+
+function scrollChat(){const c=$("chatMsgs");if(c)c.scrollTop=c.scrollHeight;}
+function setChat(t){$("chatIn").value=t;$("chatIn").focus();}
+
+// ══════════════════════════════════════════════════
+// TAX CALCULATOR
+// ══════════════════════════════════════════════════
+function calcTax() {
+  const gross=Number($("tax_inc")?.value)||0;
+  if(!gross)return;
+  const c80=Math.min(150000,Number($("tax_80c")?.value)||0);
+  const c80d=Number($("tax_80d")?.value)||0;
+  const hra=Number($("tax_hra")?.value)||0;
+  const nps=Math.min(50000,Number($("tax_nps")?.value)||0);
+  const oth=Number($("tax_oth")?.value)||0;
+
+  const oldDed=50000+c80+c80d+hra+nps+oth,oldTax=oldSlab(Math.max(0,gross-oldDed)),oldC=Math.round(oldTax*0.04),oldTot=oldTax+oldC;
+  const newDed=75000,newTax=newSlab(Math.max(0,gross-newDed)),newC=Math.round(newTax*0.04),newTot=newTax+newC;
+
+  set("oldResult",taxHTML(gross,oldDed,Math.max(0,gross-oldDed),oldTax,oldC,oldTot));
+  set("newResult",taxHTML(gross,newDed,Math.max(0,gross-newDed),newTax,newC,newTot,true));
+
+  const saving=Math.abs(oldTot-newTot),better=newTot<=oldTot?"New Regime":"Old Regime",bc=newTot<=oldTot?"var(--green)":"var(--blue)";
+  set("taxVerdict",`<div style="font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;color:${bc};margin-bottom:7px">✅ ${better} saves you more!</div><div style="font-size:14px;color:var(--text2)">You save <strong style="color:${bc}">₹${fmt(saving)}</strong>/year choosing ${better}.</div><div style="font-size:12px;color:var(--text3);margin-top:5px">Old: ₹${fmt(oldTot)} | New: ₹${fmt(newTot)}</div>`);
+}
+
+function oldSlab(t){if(t<=250000)return 0;if(t<=500000)return Math.round((t-250000)*0.05);if(t<=1000000)return 12500+Math.round((t-500000)*0.2);return 112500+Math.round((t-1000000)*0.3);}
+function newSlab(t){if(t<=300000)return 0;if(t<=700000)return Math.round((t-300000)*0.05);if(t<=1000000)return 20000+Math.round((t-700000)*0.1);if(t<=1200000)return 50000+Math.round((t-1000000)*0.15);if(t<=1500000)return 80000+Math.round((t-1200000)*0.2);return 140000+Math.round((t-1500000)*0.3);}
+function taxHTML(gross,ded,taxable,tax,cess,total,isNew=false){return`<div class="tax-row"><span class="tax-lbl">Gross Income</span><span class="tax-val">₹${fmt(gross)}</span></div><div class="tax-row"><span class="tax-lbl">${isNew?"Standard Deduction":"Total Deductions"}</span><span class="tax-val" style="color:var(--green)">− ₹${fmt(ded)}</span></div><div class="tax-row"><span class="tax-lbl">Taxable Income</span><span class="tax-val">₹${fmt(taxable)}</span></div><div class="tax-row"><span class="tax-lbl">Income Tax</span><span class="tax-val" style="color:var(--red)">₹${fmt(tax)}</span></div><div class="tax-row"><span class="tax-lbl">Cess (4%)</span><span class="tax-val" style="color:var(--red)">₹${fmt(cess)}</span></div><div class="tax-total"><span>Total Payable</span><span style="color:var(--red)">₹${fmt(total)}</span></div><div style="font-size:12px;color:var(--text3);margin-top:5px">= ₹${fmt(Math.round(total/12))}/month</div>`;}
+
+// ══════════════════════════════════════════════════
+// ALERTS
+// ══════════════════════════════════════════════════
+function buildAlerts(p,tf,tv,sur,sr,dr){const a=[];
+  if(tv>p.salary*0.4)a.push({type:"warn",icon:"⚠️",msg:`Variable expenses ₹${fmt(tv)} are ${pct(tv,p.salary)}% of income — above 40% target`,time:"Live"});
+  if((p.fixed?.emi||0)>p.salary*0.3)a.push({type:"danger",icon:"🚨",msg:`EMI ₹${fmt(p.fixed?.emi)} is ${dr}% of income — high debt risk`,time:"Live"});
+  if(sur<p.salary*0.1)a.push({type:"danger",icon:"🚨",msg:`Very low surplus ₹${fmt(sur)}/mo — only ${sr}% savings rate`,time:"Live"});
+  if((p.savings||0)<p.salary*3)a.push({type:"warn",icon:"⚠️",msg:`Emergency fund ₹${fmt(p.savings||0)} below 3-month target of ₹${fmt(p.salary*3)}`,time:"Live"});
+  if(!(p.investments||0))a.push({type:"info",icon:"💡",msg:`No investments — start SIP with ₹${fmt(Math.max(500,Math.round(sur*0.3)))}/mo`,time:"Live"});
+  if(sr>=20)a.push({type:"success",icon:"✅",msg:`Savings rate ${sr}% is above the 20% benchmark!`,time:"Live"});
+  return a;
+}
+
+// ══════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════
+function showTab(id) {
+  document.querySelectorAll(".page-tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  $("tab-"+id)?.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n=>{if(n.getAttribute("onclick")?.includes("'"+id+"'"))n.classList.add("active");});
+  const titles={overview:"Dashboard",analytics:"Analytics",expenses:"Expense Manager",goals:"Financial Goals",budget:"AI Budget Planner",tax:"Tax Calculator",advisor:"Invest Advisor",scam:"Scam Detector",alerts:"Smart Alerts",chat:"AI Assistant",crisis:"🆘 Crisis Mode"};
+  set("topbarTitle",titles[id]||id);
+  document.querySelectorAll(".mn-item").forEach(b=>b.classList.remove("active"));
+  $("mn_"+id)?.classList.add("active");
+  if(id==="analytics")setTimeout(renderAnalyticsCharts,200);
+  if(id==="expenses")renderExpTables();
+  if(id==="goals")renderGoals();
+  closeSidebar();
+}
+
+function toggleSidebar(){$("theSidebar")?.classList.toggle("open");$("sbOverlay")?.classList.toggle("show");}
+function closeSidebar(){$("theSidebar")?.classList.remove("open");$("sbOverlay")?.classList.remove("show");}
+
+// ══════════════════════════════════════════════════
+// SAVE / LOGOUT
+// ══════════════════════════════════════════════════
+function saveProfile(){localStorage.setItem("fa_profile",JSON.stringify(PROFILE));}
+function doLogout(){localStorage.removeItem("fa_profile");PROFILE=null;showScreen("landing");setTimeout(initLandingCharts,300);}
+
+// ══════════════════════════════════════════════════
+// LANDING CHARTS
+// ══════════════════════════════════════════════════
+let landChartsInited=false;
+function initLandingCharts(){
+  if(landChartsInited)return;
+  landChartsInited=true;
+  const d=$("landDonut")?.getContext("2d");
+  if(d)new Chart(d,{type:"doughnut",data:{labels:["Fixed","Variable","Savings","Invested"],datasets:[{data:[22000,26500,15000,11500],backgroundColor:["#6366f1","#f59e0b","#10b981","#06b6d4"],borderWidth:0}]},options:{plugins:{legend:{labels:{color:"#8896b3",font:{size:10}}}},cutout:"68%"}});
+  const b=$("landBar")?.getContext("2d");
+  if(b)new Chart(b,{type:"bar",data:{labels:["Rent","Food","Shopping","Transport","Entmt"],datasets:[{data:[15000,7500,8000,4500,3000],backgroundColor:["#6366f1","#f59e0b","#ef4444","#10b981","#06b6d4"],borderRadius:6,borderWidth:0}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#64748b",callback:v=>"₹"+v.toLocaleString()}},y:{ticks:{color:"#94a3b8"}}}}});
+}
+
+// Enter key for auth
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&document.getElementById("screen-auth")?.classList.contains("active"))handleAuth();
+});
+</script>
+</body>
+</html>
